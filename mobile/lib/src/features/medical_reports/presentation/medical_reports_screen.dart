@@ -190,7 +190,7 @@ class _MedicalReportsScreenState extends ConsumerState<MedicalReportsScreen> {
                                     ),
                                   ),
                                 );
-                                _reload();
+                                if (mounted) _reload();
                               },
                             ),
                           ],

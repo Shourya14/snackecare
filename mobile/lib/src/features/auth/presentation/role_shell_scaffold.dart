@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:snakecare_mobile/src/core/localization/app_localizations.dart';
+import 'package:snakecare_mobile/src/core/localization/generated/app_localizations.dart'
+    as gen_l10n;
 import 'package:snakecare_mobile/src/core/localization/language_selector_sheet.dart';
 import 'package:snakecare_mobile/src/core/theme/app_theme.dart';
 import 'package:snakecare_mobile/src/features/ambulance_tracking/patient_booking_screen.dart';
@@ -63,10 +65,11 @@ class _RoleShellScaffoldState extends ConsumerState<RoleShellScaffold> {
 
   List<_ShellDestination> _destinationsForRole(UserRole role) {
     final token = widget.session.accessToken;
+    final l10n = gen_l10n.AppLocalizations.of(context);
     return switch (role) {
       UserRole.patient => [
           _ShellDestination(
-            label: 'Emergency',
+            label: l10n?.homeTab ?? 'Emergency',
             icon: Icons.emergency_outlined,
             selectedIcon: Icons.emergency,
             builder: (_) => PatientEmergencyHub(
@@ -74,19 +77,19 @@ class _RoleShellScaffoldState extends ConsumerState<RoleShellScaffold> {
             ),
           ),
           _ShellDestination(
-            label: 'Hospitals',
+            label: l10n?.hospitalsTab ?? 'Hospitals',
             icon: Icons.local_hospital_outlined,
             selectedIcon: Icons.local_hospital,
             builder: (_) => HospitalsHubTab(session: widget.session),
           ),
           _ShellDestination(
-            label: 'Ambulance',
+            label: l10n?.bookAmbulance ?? 'Ambulance',
             icon: Icons.local_shipping_outlined,
             selectedIcon: Icons.local_shipping,
             builder: (_) => PatientBookingScreen(accessToken: token),
           ),
           _ShellDestination(
-            label: 'Records',
+            label: l10n?.medicalReports ?? 'Records',
             icon: Icons.badge_outlined,
             selectedIcon: Icons.badge,
             builder: (_) => RecordsHubTab(accessToken: token),
@@ -491,7 +494,8 @@ class PatientEmergencyHub extends StatelessWidget {
           icon: Icons.healing_outlined,
           iconBg: colors.secondaryContainer,
           iconColor: colors.onSecondaryContainer,
-          title: 'First aid guide & 4-4-4 flashcards',
+          title: gen_l10n.AppLocalizations.of(context)?.offlineFirstAid ??
+              'First aid guide & 4-4-4 flashcards',
           subtitle: 'WHO steps, offline video & calming breathing cards',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
@@ -507,7 +511,8 @@ class PatientEmergencyHub extends StatelessWidget {
           icon: Icons.calculate_outlined,
           iconBg: colors.errorContainer,
           iconColor: colors.onErrorContainer,
-          title: 'Offline triage calculator',
+          title: gen_l10n.AppLocalizations.of(context)?.triageAssessment ??
+              'Offline triage calculator',
           subtitle: 'Voice & symptom risk score with 112 call sheet',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
@@ -523,7 +528,9 @@ class PatientEmergencyHub extends StatelessWidget {
           icon: Icons.camera_alt_outlined,
           iconBg: colors.tertiaryContainer,
           iconColor: colors.onTertiaryContainer,
-          title: 'Photo snake identification',
+          title: gen_l10n.AppLocalizations.of(context)
+                  ?.advisoryPhotoIdentification ??
+              'Photo snake identification',
           subtitle: 'On-device AI species matcher (advisory)',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
@@ -543,7 +550,8 @@ class PatientEmergencyHub extends StatelessWidget {
           icon: Icons.map_outlined,
           iconBg: colors.tertiaryContainer,
           iconColor: colors.onTertiaryContainer,
-          title: 'Regional snake guide',
+          title: gen_l10n.AppLocalizations.of(context)?.snakesInRegion ??
+              'Regional snake guide',
           subtitle: '37 Indian state/UT packs with reference photos',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
@@ -593,7 +601,8 @@ class PatientEmergencyHub extends StatelessWidget {
           icon: Icons.record_voice_over_outlined,
           iconBg: colors.tertiaryContainer,
           iconColor: colors.onTertiaryContainer,
-          title: '112 Handoff rehearsal',
+          title: gen_l10n.AppLocalizations.of(context)?.prepare112Call ??
+              '112 Handoff rehearsal',
           subtitle: 'Practice voice brief only — does not dispatch',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
@@ -716,9 +725,13 @@ class RecordsHubTab extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'Medical Passport',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                Text(
+                  gen_l10n.AppLocalizations.of(context)?.medicalPassport ??
+                      'Medical Passport',
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -751,9 +764,13 @@ class RecordsHubTab extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'Medical reports',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                Text(
+                  gen_l10n.AppLocalizations.of(context)?.medicalReports ??
+                      'Medical reports',
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(

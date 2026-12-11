@@ -699,46 +699,11 @@ class _MedicalPassportEditorState extends State<MedicalPassportEditor> {
     );
   }
 
-  Future<List<String>?> _fields(String title, List<String> labels) async {
-    final controllers = labels.map((_) => TextEditingController()).toList();
-    final result = await showDialog<List<String>>(
+  Future<List<String>?> _fields(String title, List<String> labels) {
+    return showDialog<List<String>>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (var i = 0; i < labels.length; i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: TextField(
-                    controller: controllers[i],
-                    decoration: InputDecoration(labelText: labels[i]),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(
-              context,
-              controllers.map((item) => item.text.trim()).toList(),
-            ),
-            child: const Text('Add'),
-          ),
-        ],
-      ),
+      builder: (_) => _FieldsDialog(title: title, labels: labels),
     );
-    for (final controller in controllers) {
-      controller.dispose();
-    }
-    return result;
   }
 
   Future<void> _addAllergy() async {
@@ -1033,11 +998,122 @@ class _PassportAccessScreenState extends ConsumerState<PassportAccessScreen> {
       );
 
   Future<void> _create() async {
-    final clinician = TextEditingController();
-    final days = TextEditingController(text: '1');
-    final accepted = await showDialog<bool>(
+    final result = await showDialog<({String clinician, int days})>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (_) => const _GrantAccessDialog(),
+    );
+    if (result == null || result.clinician.isEmpty) return;
+    try {
+      await ref.read(medicalPassportRepositoryProvider).grantAccess(
+            widget.accessToken,
+            result.clinician,
+            DateTime.now().add(Duration(days: result.days.clamp(1, 30))),
+          );
+      _reload();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Clinician access granted.')),
+        );
+      }
+    } on DioException catch (error) {
+      final data = error.response?.data;
+      final detail =
+          data is Map<String, dynamic> ? data['detail'] as String? : null;
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              detail ??
+                  'Access was not granted. Confirm that this is a registered '
+                      'clinician email.',
+            ),
+          ),
+        );
+      }
+    }
+  }
+}
+
+class _FieldsDialog extends StatefulWidget {
+  const _FieldsDialog({required this.title, required this.labels});
+  final String title;
+  final List<String> labels;
+
+  @override
+  State<_FieldsDialog> createState() => _FieldsDialogState();
+}
+
+class _FieldsDialogState extends State<_FieldsDialog> {
+  late final List<TextEditingController> controllers;
+
+  @override
+  void initState() {
+    super.initState();
+    controllers = widget.labels.map((_) => TextEditingController()).toList();
+  }
+
+  @override
+  void dispose() {
+    for (final c in controllers) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        title: Text(widget.title),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < widget.labels.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: TextField(
+                    controller: controllers[i],
+                    decoration: InputDecoration(labelText: widget.labels[i]),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(
+              context,
+              controllers.map((item) => item.text.trim()).toList(),
+            ),
+            child: const Text('Add'),
+          ),
+        ],
+      );
+}
+
+class _GrantAccessDialog extends StatefulWidget {
+  const _GrantAccessDialog();
+
+  @override
+  State<_GrantAccessDialog> createState() => _GrantAccessDialogState();
+}
+
+class _GrantAccessDialogState extends State<_GrantAccessDialog> {
+  final clinician = TextEditingController();
+  final days = TextEditingController(text: '1');
+
+  @override
+  void dispose() {
+    clinician.dispose();
+    days.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
         title: const Text('Grant clinician access'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1063,48 +1139,19 @@ class _PassportAccessScreenState extends ConsumerState<PassportAccessScreen> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, false),
+            onPressed: () => Navigator.pop(context),
             child: const Text('Cancel'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(context, true),
+            onPressed: () => Navigator.pop(
+              context,
+              (
+                clinician: clinician.text.trim(),
+                days: int.tryParse(days.text) ?? 1,
+              ),
+            ),
             child: const Text('Grant read access'),
           ),
         ],
-      ),
-    );
-    if (accepted == true && clinician.text.trim().isNotEmpty) {
-      final duration = int.tryParse(days.text) ?? 1;
-      try {
-        await ref.read(medicalPassportRepositoryProvider).grantAccess(
-              widget.accessToken,
-              clinician.text.trim(),
-              DateTime.now().add(Duration(days: duration.clamp(1, 30))),
-            );
-        _reload();
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Clinician access granted.')),
-          );
-        }
-      } on DioException catch (error) {
-        final data = error.response?.data;
-        final detail =
-            data is Map<String, dynamic> ? data['detail'] as String? : null;
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                detail ??
-                    'Access was not granted. Confirm that this is a registered '
-                        'clinician email.',
-              ),
-            ),
-          );
-        }
-      }
-    }
-    clinician.dispose();
-    days.dispose();
-  }
+      );
 }

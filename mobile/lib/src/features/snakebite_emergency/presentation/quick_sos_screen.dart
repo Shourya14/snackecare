@@ -1141,15 +1141,19 @@ class _QuickSosScreenState extends ConsumerState<QuickSosScreen>
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Emergency Circle',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: AppTheme.onSurface,
+            const Flexible(
+              child: Text(
+                'Emergency Circle',
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.onSurface,
+                ),
               ),
             ),
+            const SizedBox(width: 8),
             Text(
               '${settings.linkedNodesCount} Linked Nodes',
               style: const TextStyle(
@@ -1237,37 +1241,12 @@ class _QuickSosScreenState extends ConsumerState<QuickSosScreen>
     EmergencyCircleSettings settings,
     QuickSosNotifier notifier,
   ) async {
-    final controller = TextEditingController(text: settings.emergencyContactPhone);
     final value = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Emergency contact'),
-        content: TextField(
-          controller: controller,
-          keyboardType: TextInputType.phone,
-          maxLength: 32,
-          decoration: const InputDecoration(
-            labelText: 'Phone number',
-            hintText: '+91 98765 43210',
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(''),
-            child: const Text('Remove'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(controller.text.trim()),
-            child: const Text('Save'),
-          ),
-        ],
+      builder: (_) => _EditEmergencyContactDialog(
+        initialPhone: settings.emergencyContactPhone,
       ),
     );
-    controller.dispose();
     if (value != null) {
       await notifier.saveEmergencyContactPhone(value);
     }
@@ -1372,28 +1351,31 @@ class _QuickSosScreenState extends ConsumerState<QuickSosScreen>
         const Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Select Active Template',
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: AppTheme.onSurface,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Select Active Template',
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.onSurface,
+                    ),
                   ),
-                ),
-                Text(
-                  'Pre-written statements for panic-free dispatch',
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 11,
-                    color: AppTheme.outline,
+                  Text(
+                    'Pre-written statements for panic-free dispatch',
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 11,
+                      color: AppTheme.outline,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
+            SizedBox(width: 8),
             Text(
               'Tap to activate',
               style: TextStyle(
@@ -2309,4 +2291,59 @@ class _QuickSosScreenState extends ConsumerState<QuickSosScreen>
       ),
     );
   }
+}
+
+class _EditEmergencyContactDialog extends StatefulWidget {
+  const _EditEmergencyContactDialog({required this.initialPhone});
+  final String initialPhone;
+
+  @override
+  State<_EditEmergencyContactDialog> createState() =>
+      _EditEmergencyContactDialogState();
+}
+
+class _EditEmergencyContactDialogState
+    extends State<_EditEmergencyContactDialog> {
+  late final TextEditingController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = TextEditingController(text: widget.initialPhone);
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        title: const Text('Emergency contact'),
+        content: TextField(
+          controller: controller,
+          keyboardType: TextInputType.phone,
+          maxLength: 32,
+          decoration: const InputDecoration(
+            labelText: 'Phone number',
+            hintText: '+91 98765 43210',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(''),
+            child: const Text('Remove'),
+          ),
+          FilledButton(
+            onPressed: () =>
+                Navigator.of(context).pop(controller.text.trim()),
+            child: const Text('Save'),
+          ),
+        ],
+      );
 }

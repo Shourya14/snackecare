@@ -130,29 +130,131 @@ class HospitalCoordinationRepository {
     final latitudeDelta = radiusKm / 111.0;
     final longitudeDelta = radiusKm /
         (111.0 * math.cos(latitude * math.pi / 180).abs().clamp(0.2, 1.0));
-    final cancelToken = CancelToken();
-    final response = await _dio.get<List<dynamic>>(
-      '/api/v1/hospital-coordination/nearby-mapped',
-      cancelToken: cancelToken,
-      options: Options(receiveTimeout: const Duration(seconds: 15)),
-      queryParameters: {
-        'west': longitude - longitudeDelta,
-        'south': latitude - latitudeDelta,
-        'east': longitude + longitudeDelta,
-        'north': latitude + latitudeDelta,
-        'limit': 50,
-      },
-    ).timeout(
-      const Duration(seconds: 14),
-      onTimeout: () {
-        cancelToken.cancel('Nearby hospital search exceeded its deadline.');
-        throw TimeoutException('Nearby hospital search timed out.');
-      },
+    final west = longitude - longitudeDelta;
+    final south = latitude - latitudeDelta;
+    final east = longitude + longitudeDelta;
+    final north = latitude + latitudeDelta;
+    try {
+      final cancelToken = CancelToken();
+      final response = await _dio.get<List<dynamic>>(
+        '/api/v1/hospital-coordination/nearby-mapped',
+        cancelToken: cancelToken,
+        options: Options(receiveTimeout: const Duration(seconds: 6)),
+        queryParameters: {
+          'west': west,
+          'south': south,
+          'east': east,
+          'north': north,
+          'limit': 50,
+        },
+      ).timeout(
+        const Duration(seconds: 6),
+        onTimeout: () {
+          cancelToken.cancel('Nearby hospital search exceeded its deadline.');
+          throw TimeoutException('Nearby hospital search timed out.');
+        },
+      );
+      final backendResults = (response.data ?? const <dynamic>[])
+          .whereType<Map<String, dynamic>>()
+          .map(HospitalFacility.fromJson)
+          .toList();
+      if (backendResults.isNotEmpty) return backendResults;
+    } catch (_) {
+      // Fall back to direct OpenStreetMap Overpass query when backend is unreachable.
+    }
+    return _fetchFromOverpassDirect(
+      south: south,
+      west: west,
+      north: north,
+      east: east,
     );
-    return (response.data ?? const <dynamic>[])
-        .whereType<Map<String, dynamic>>()
-        .map(HospitalFacility.fromJson)
-        .toList();
+  }
+
+  Future<List<HospitalFacility>> _fetchFromOverpassDirect({
+    required double south,
+    required double west,
+    required double north,
+    required double east,
+  }) async {
+    final query = '[out:json][timeout:12];'
+        '(node["amenity"~"hospital|clinic"]($south,$west,$north,$east);'
+        'way["amenity"~"hospital|clinic"]($south,$west,$north,$east););'
+        'out center 50;';
+    final overpassDio = Dio(
+      BaseOptions(
+        connectTimeout: const Duration(seconds: 8),
+        receiveTimeout: const Duration(seconds: 12),
+      ),
+    );
+    const endpoints = [
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter',
+    ];
+    Object? lastError;
+    for (final url in endpoints) {
+      try {
+        final response = await overpassDio.post<Map<String, dynamic>>(
+          url,
+          data: {'data': query},
+          options: Options(
+            contentType: Headers.formUrlEncodedContentType,
+            headers: {'Accept': 'application/json'},
+          ),
+        );
+        final elements = (response.data?['elements'] as List<dynamic>?) ??
+            const <dynamic>[];
+        final facilities = <HospitalFacility>[];
+        final now = DateTime.now().toUtc();
+        for (final raw in elements) {
+          if (raw is! Map) continue;
+          final tags = raw['tags'] is Map
+              ? Map<String, dynamic>.from(raw['tags'] as Map)
+              : const <String, dynamic>{};
+          final name = (tags['name'] as String?)?.trim();
+          if (name == null || name.isEmpty) continue;
+          final center = raw['center'] is Map ? raw['center'] as Map : null;
+          final lat = ((raw['lat'] ?? center?['lat']) as num?)?.toDouble();
+          final lon = ((raw['lon'] ?? center?['lon']) as num?)?.toDouble();
+          if (lat == null || lon == null) continue;
+          final addressParts = [
+            tags['addr:full'],
+            tags['addr:street'],
+            tags['addr:suburb'],
+            tags['addr:city'],
+          ].whereType<String>().map((e) => e.trim()).where((e) => e.isNotEmpty);
+          final phone = (tags['emergency:phone'] ??
+                  tags['phone'] ??
+                  tags['contact:phone'])
+              ?.toString()
+              .trim();
+          facilities.add(
+            HospitalFacility(
+              id: 'osm_${raw['type']}_${raw['id']}',
+              name: name,
+              address: addressParts.isEmpty
+                  ? 'OpenStreetMap mapped facility'
+                  : addressParts.join(', '),
+              latitude: lat,
+              longitude: lon,
+              dataSource: 'openstreetmap',
+              sourceUpdatedAt: now,
+              capabilities: {
+                if (tags['emergency'] == 'yes') 'emergency_department': true,
+                if (tags['amenity'] != null)
+                  'amenity': tags['amenity'].toString(),
+              },
+              emergencyPhone: (phone != null && phone.isNotEmpty) ? phone : null,
+              directionsUrl:
+                  'https://www.openstreetmap.org/?mlat=$lat&mlon=$lon#map=16/$lat/$lon',
+            ),
+          );
+        }
+        return facilities;
+      } catch (e) {
+        lastError = e;
+      }
+    }
+    throw lastError ?? Exception('OpenStreetMap Overpass search failed');
   }
 
   Future<HospitalDirectoryResult> listFacilities(

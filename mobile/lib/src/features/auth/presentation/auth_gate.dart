@@ -3,6 +3,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:snakecare_mobile/src/core/config/app_config.dart';
+import 'package:snakecare_mobile/src/core/localization/generated/app_localizations.dart'
+    as gen_l10n;
 import 'package:snakecare_mobile/src/core/localization/language_selector_sheet.dart';
 import 'package:snakecare_mobile/src/core/network/api_client.dart';
 import 'package:snakecare_mobile/src/core/theme/app_theme.dart';
@@ -375,7 +377,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             minimumSize: const Size(0, 40),
                             padding: const EdgeInsets.symmetric(horizontal: 14),
                           ),
-                          child: const Text('Open SOS'),
+                          child: Text(
+                            gen_l10n.AppLocalizations.of(context)?.dial112 ??
+                                'Open SOS',
+                          ),
                         ),
                       ],
                     ),
@@ -551,9 +556,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           TextField(
                             controller: _email,
                             keyboardType: TextInputType.emailAddress,
-                            decoration: const InputDecoration(
-                              labelText: 'Email address',
-                              prefixIcon: Icon(Icons.email_outlined),
+                            decoration: InputDecoration(
+                              labelText: gen_l10n.AppLocalizations.of(context)
+                                      ?.emailAddress ??
+                                  'Email address',
+                              prefixIcon: const Icon(Icons.email_outlined),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -561,7 +568,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             controller: _password,
                             obscureText: _obscurePassword,
                             decoration: InputDecoration(
-                              labelText: 'Password',
+                              labelText: gen_l10n.AppLocalizations.of(context)
+                                      ?.password ??
+                                  'Password',
                               prefixIcon: const Icon(Icons.lock_outline),
                               suffixIcon: IconButton(
                                 onPressed: () => setState(
@@ -599,10 +608,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   )
                                 : Text(
                                     _register
-                                        ? 'Create patient account'
+                                        ? (gen_l10n.AppLocalizations.of(context)
+                                                ?.createAccount ??
+                                            'Create patient account')
                                         : activeRole == null
                                             ? 'Select an interface'
-                                            : 'Sign in to ${activeRole.label}',
+                                            : '${gen_l10n.AppLocalizations.of(context)?.signIn ?? 'Sign in'} • ${activeRole.label}',
                                   ),
                           ),
                           if (activeRole == UserRole.patient)
@@ -613,8 +624,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       setState(() => _register = !_register),
                               child: Text(
                                 _register
-                                    ? 'Already registered? Sign in'
-                                    : 'New patient? Create an account',
+                                    ? (gen_l10n.AppLocalizations.of(context)
+                                            ?.alreadyRegistered ??
+                                        'Already registered? Sign in')
+                                    : (gen_l10n.AppLocalizations.of(context)
+                                            ?.newPatient ??
+                                        'New patient? Create an account'),
                               ),
                             ),
                           if (!_register)
@@ -640,7 +655,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                           .google
                                       : null,
                                   icon: const Icon(Icons.g_mobiledata),
-                                  label: const Text('Google'),
+                                  label: Text(
+                                    gen_l10n.AppLocalizations.of(context)
+                                            ?.continueWithGoogle ??
+                                        'Google',
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 8),
@@ -652,7 +671,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       ? _showPhoneDialog
                                       : null,
                                   icon: const Icon(Icons.phone_outlined),
-                                  label: const Text('Phone OTP'),
+                                  label: Text(
+                                    gen_l10n.AppLocalizations.of(context)
+                                            ?.continueWithPhone ??
+                                        'Phone OTP',
+                                  ),
                                 ),
                               ),
                             ],
