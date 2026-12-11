@@ -156,12 +156,14 @@ class _RoleTileMeta {
     required this.title,
     required this.icon,
     required this.hint,
+    required this.suggestedEmail,
   });
 
   final UserRole role;
   final String title;
   final IconData icon;
   final String hint;
+  final String suggestedEmail;
 }
 
 const List<_RoleTileMeta> _allRoleTiles = [
@@ -171,6 +173,7 @@ const List<_RoleTileMeta> _allRoleTiles = [
     icon: Icons.person_outline,
     hint:
         'Patient accounts can sign in or register directly for Medical Passport & emergency tools.',
+    suggestedEmail: 'patient.demo@snakecare.in',
   ),
   _RoleTileMeta(
     role: UserRole.doctor,
@@ -178,6 +181,7 @@ const List<_RoleTileMeta> _allRoleTiles = [
     icon: Icons.medical_services_outlined,
     hint:
         'Verified clinical staff: view hospital pre-alerts and active Medical Passport grants.',
+    suggestedEmail: 'doctor.demo@snakecare.in',
   ),
   _RoleTileMeta(
     role: UserRole.hospitalAdmin,
@@ -185,20 +189,23 @@ const List<_RoleTileMeta> _allRoleTiles = [
     icon: Icons.local_hospital_outlined,
     hint:
         'Verified facility authority: manage beds, ASV stock QR, and driver approvals.',
+    suggestedEmail: 'hospital.demo@snakecare.in',
   ),
   _RoleTileMeta(
     role: UserRole.ambulanceDispatcher,
     title: 'Dispatcher',
     icon: Icons.hub_outlined,
     hint:
-        'Fleet dispatchers: monitor unassigned trips and assign available drivers.',
+        'Dispatch is managed by Hospital Admin or Govt Admin in the Hospital/Admin dashboard.',
+    suggestedEmail: 'hospital.demo@snakecare.in',
   ),
   _RoleTileMeta(
     role: UserRole.ambulanceCrew,
     title: 'Ambulance Crew',
     icon: Icons.local_shipping_outlined,
     hint:
-        'Registered drivers: toggle duty status, accept 45s offers, and update trips.',
+        'Drivers sign in via the Driver App and are approved by Hospital Admin or Govt Admin.',
+    suggestedEmail: 'driver.demo@snakecare.in',
   ),
   _RoleTileMeta(
     role: UserRole.governmentAdmin,
@@ -206,6 +213,7 @@ const List<_RoleTileMeta> _allRoleTiles = [
     icon: Icons.account_balance_outlined,
     hint:
         'Government authority: review hospital claims and manage 6-role RBAC users.',
+    suggestedEmail: 'shouryavichare@gmail.com',
   ),
 ];
 
@@ -552,7 +560,27 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                           ],
 
-                          const SizedBox(height: 16),
+                          if (activeMeta != null) ...[
+                            const SizedBox(height: 10),
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: ActionChip(
+                                avatar: const Icon(
+                                  Icons.alternate_email,
+                                  size: 16,
+                                ),
+                                label: Text(
+                                  'Demo email: ${activeMeta.suggestedEmail}',
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                onPressed: () => setState(
+                                  () => _email.text = activeMeta.suggestedEmail,
+                                ),
+                              ),
+                            ),
+                          ],
+
+                          const SizedBox(height: 12),
                           TextField(
                             controller: _email,
                             keyboardType: TextInputType.emailAddress,
