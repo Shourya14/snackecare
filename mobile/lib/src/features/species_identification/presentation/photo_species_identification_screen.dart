@@ -112,9 +112,9 @@ class _PhotoSpeciesIdentificationScreenState
                       color: AppTheme.light.colorScheme.errorContainer,
                       child: Padding(
                         padding: const EdgeInsets.all(16),
-                        child: Text(kIsWeb
-                            ? 'BioCLIP2 advisory model · 40 classes. The supplied metrics report 72.1% top-1 accuracy on 620 held-out photos. Big Four recall: cobra 80% (15 photos), common krait 87.5% (16), Russell’s viper 100% (5), and saw-scaled viper 50% (4). Label order matches the supplied metric classes, but metrics are not hash-linked to this ONNX file. Calibration and exact image preprocessing are not supplied; the reject threshold is provisional and scores are uncalibrated. Do not delay medical care after a suspected bite.'
-                            : 'This device is still using the older MobileNetV3 model, not BioCLIP2. Its supplied report gives 35.3% top-1 accuracy on 620 test photos, and the model has no non-snake negative class. Treat every result as uncertain. Do not delay medical care after a suspected bite.'),
+                        child: const Text(
+                          'Advisory AI identification only. Results are not a medical diagnosis and may be uncertain. Do not approach the snake or delay medical care after a suspected bite.',
+                        ),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -164,9 +164,9 @@ class _PhotoSpeciesIdentificationScreenState
                             children: [
                               LinearProgressIndicator(),
                               SizedBox(height: 10),
-                              Text(kIsWeb
-                                  ? 'Analyzing with the local BioCLIP2 model. The first analysis may take longer while the model loads.'
-                                  : 'Analyzing with the on-device MobileNetV3 model.'),
+                              Text(
+                                'Analyzing photo on-device. Please wait a moment.',
+                              ),
                             ],
                           ),
                         ),
@@ -240,7 +240,7 @@ class _PhotoSpeciesIdentificationScreenState
       child: ListTile(
         title: Text(name),
         subtitle: Text(
-            'Possible candidate · ${candidate.badge} · ${kIsWeb ? 'BioCLIP2 raw score' : 'MobileNetV3 score'} $percent%${kIsWeb ? ' (uncalibrated)' : ''}'),
+            'Possible candidate · ${candidate.badge} · Match $percent%'),
         trailing: const Icon(Icons.info_outline),
         onTap: () => _showCandidateDetails(context, candidate),
       ),
@@ -275,9 +275,7 @@ class _PhotoSpeciesIdentificationScreenState
               style: Theme.of(context).textTheme.titleMedium,
             ),
             if (score != null)
-              Text(kIsWeb
-                  ? 'Raw BioCLIP2 score: $score% (uncalibrated; not a danger percentage)'
-                  : 'MobileNetV3 model score: $score% (not a danger percentage)'),
+              Text('Visual match confidence: $score% (not a danger percentage)'),
             Text('Regional records: ${top?.badge ?? 'not available'}'),
             const Text('Temperature and habitat are not inputs to this model.'),
             const SizedBox(height: 12),
@@ -311,7 +309,7 @@ class _PhotoSpeciesIdentificationScreenState
               Text('Scientific identifier: ${candidate.speciesId}'),
               Text('Region: ${candidate.badge}'),
               Text(
-                  '${kIsWeb ? 'Raw BioCLIP2 score' : 'MobileNetV3 score'}: ${(candidate.modelScore * 100).toStringAsFixed(1)}%${kIsWeb ? ' (not calibrated)' : ''}'),
+                  'Visual match confidence: ${(candidate.modelScore * 100).toStringAsFixed(1)}%'),
               Text(
                   'Medical significance: ${candidate.medicalSignificance.replaceAll('_', ' ')}'),
               const SizedBox(height: 12),

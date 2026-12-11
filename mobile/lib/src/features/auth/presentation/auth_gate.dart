@@ -860,7 +860,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     keyboardType: TextInputType.url,
                     decoration: const InputDecoration(
                       labelText: 'API Base URL',
-                      hintText: 'https://snakecare-api.onrender.com',
+                      hintText: 'https://snakecare-api-0yhu.onrender.com',
                     ),
                   ),
                   const SizedBox(height: 10),

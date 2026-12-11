@@ -44,6 +44,7 @@ Dio _offlineTestDio() {
 Widget _wrap(Widget child) => ProviderScope(
       overrides: [dioProvider.overrideWithValue(_offlineTestDio())],
       child: MaterialApp(
+        theme: ThemeData(splashFactory: InkRipple.splashFactory),
         supportedLocales: gen_l10n.AppLocalizations.supportedLocales,
         localizationsDelegates: const [
           gen_l10n.AppLocalizations.delegate,

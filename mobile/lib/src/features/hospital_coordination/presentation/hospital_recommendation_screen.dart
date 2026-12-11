@@ -498,10 +498,6 @@ class _HospitalCard extends StatelessWidget {
                     title: Text(warning),
                   ),
                 ),
-                Text(
-                  'Rules: ${recommendation.rulesetVersion}',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
               ],
             ),
             Wrap(

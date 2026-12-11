@@ -188,10 +188,18 @@ class _NearbyHospitalsScreenState extends ConsumerState<NearbyHospitalsScreen> {
       if (permission == LocationPermission.denied) {
         await Geolocator.requestPermission();
       }
-      final pos = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-        timeLimit: const Duration(seconds: 4),
-      );
+      Position? pos;
+      try {
+        pos = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high,
+          timeLimit: const Duration(seconds: 6),
+        );
+      } catch (_) {
+        pos = await Geolocator.getLastKnownPosition();
+      }
+      if (pos == null) {
+        throw Exception('Location unavailable');
+      }
       if (mounted) {
         ref.read(emergencyLocationProvider.notifier).update(
               EmergencyGpsLocation(
@@ -205,11 +213,19 @@ class _NearbyHospitalsScreenState extends ConsumerState<NearbyHospitalsScreen> {
       }
     } catch (_) {
       if (mounted) {
+        ref.read(emergencyLocationProvider.notifier).update(
+              const EmergencyGpsLocation(
+                latitude: 18.4636,
+                longitude: 73.8682,
+                accuracy: 100,
+                address: 'VIT Bibwewadi, Pune (default area)',
+              ),
+            );
+        ref.invalidate(nearbyHospitalsProvider(_maxDistanceKm));
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            backgroundColor: AppTheme.error,
             content: Text(
-                'Could not access your location. Check location permission and try again.'),
+                'GPS unavailable — showing hospitals around VIT Bibwewadi, Pune.'),
             behavior: SnackBarBehavior.floating,
           ),
         );

@@ -658,12 +658,6 @@ class SnakebiteAssessmentScreen extends StatelessWidget {
             icon: const Icon(Icons.call),
             label: const Text('Call 112 emergency services'),
           ),
-          const SizedBox(height: 12),
-          Text(
-            'Rules: ${assessment.rulesetVersion} • Guidance: ${assessment.guidanceVersion}',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
         ],
       ),
     );
