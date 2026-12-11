@@ -17,6 +17,12 @@ import 'package:snakecare_mobile/src/features/offline_resilience/data/emergency_
 import 'package:snakecare_mobile/src/features/offline_resilience/data/offline_resilience_store.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:snakecare_mobile/src/core/widgets/emergency_video_link.dart';
+import 'package:snakecare_mobile/src/features/first_aid/presentation/first_aid_flashcards_screen.dart';
+import 'package:snakecare_mobile/src/features/first_aid/presentation/first_aid_guide_screen.dart';
+import 'package:snakecare_mobile/src/features/regional_identifier/presentation/regional_identifier_screen.dart';
+import 'package:snakecare_mobile/src/features/snakebite_emergency/presentation/guardian_sos_mode_screen.dart';
+import 'package:snakecare_mobile/src/features/snakebite_emergency/presentation/triage_calculator_screen.dart';
+import 'package:snakecare_mobile/src/features/species_identification/presentation/photo_species_identification_screen.dart';
 
 class OfflineResilienceScreen extends ConsumerStatefulWidget {
   const OfflineResilienceScreen({super.key});
@@ -94,8 +100,8 @@ class _OfflineResilienceScreenState
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
           title: Text(context.tr('offline_center')),
-          backgroundColor: const Color(0xFF1E88E5),
-          foregroundColor: Colors.white,
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          foregroundColor: Theme.of(context).colorScheme.onPrimary,
           actions: const [LanguageMenu()],
         ),
         body: Center(
@@ -107,6 +113,8 @@ class _OfflineResilienceScreenState
                     _statusBanner(),
                     const SizedBox(height: 14),
                     _callAndSosCard(),
+                    const SizedBox(height: 12),
+                    _offlineToolkitCard(),
                     const SizedBox(height: 12),
                     _transportStatusCard(),
                     const SizedBox(height: 16),
@@ -197,6 +205,100 @@ class _OfflineResilienceScreenState
               ),
             ]),
           ]),
+        ),
+      );
+
+  Widget _offlineToolkitCard() => Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Offline AI, First Aid & Snake ID',
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'All tools below work directly on your phone without signing in or needing a backend server.',
+                style: TextStyle(
+                  fontSize: 13,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  FilledButton.tonalIcon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            const FirstAidGuideScreen(accessToken: ''),
+                      ),
+                    ),
+                    icon: const Icon(Icons.healing_outlined),
+                    label: const Text('First Aid Guide'),
+                  ),
+                  FilledButton.tonalIcon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            const FirstAidFlashcardsScreen(accessToken: ''),
+                      ),
+                    ),
+                    icon: const Icon(Icons.style_outlined),
+                    label: const Text('4-4-4 Flashcards'),
+                  ),
+                  FilledButton.tonalIcon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            const TriageCalculatorScreen(accessToken: ''),
+                      ),
+                    ),
+                    icon: const Icon(Icons.calculate_outlined),
+                    label: const Text('Triage Calculator'),
+                  ),
+                  FilledButton.tonalIcon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => PhotoSpeciesIdentificationScreen(
+                          onEmergencyHelp: () => Navigator.of(context).pop(),
+                        ),
+                      ),
+                    ),
+                    icon: const Icon(Icons.camera_alt_outlined),
+                    label: const Text('Photo Snake ID'),
+                  ),
+                  FilledButton.tonalIcon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => RegionalIdentifierScreen(
+                          onEmergencyHelp: () => Navigator.of(context).pop(),
+                        ),
+                      ),
+                    ),
+                    icon: const Icon(Icons.map_outlined),
+                    label: const Text('Regional Snakes'),
+                  ),
+                  FilledButton.tonalIcon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const GuardianSosModeScreen(),
+                      ),
+                    ),
+                    icon: const Icon(Icons.record_voice_over_outlined),
+                    label: const Text('Guardian SOS'),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       );
 

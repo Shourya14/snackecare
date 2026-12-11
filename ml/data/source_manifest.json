@@ -1,0 +1,30 @@
+{
+  "taxonomy": {
+    "source": "The Reptile Database",
+    "download_page": "https://search.reptile-database.org/data",
+    "role": "Accepted snake names, distribution text, and common names",
+    "method": "Use an authorized checklist export; the pipeline does not scrape species pages."
+  },
+  "occurrences": {
+    "source": "GBIF",
+    "species_match_api": "https://api.gbif.org/v1/species/match",
+    "occurrence_search_api": "https://api.gbif.org/v1/occurrence/search",
+    "documentation": "https://techdocs.gbif.org/en/openapi/v1/occurrence",
+    "role": "India, Maharashtra, and Pune record counts only"
+  },
+  "images": {
+    "source": "iNaturalist",
+    "api": "https://api.inaturalist.org/v1/observations",
+    "developer_guidance": "https://www.inaturalist.org/pages/developers",
+    "open_data_documentation": "https://github.com/inaturalist/inaturalist-open-data",
+    "role": "Research Grade observations; image licenses are independently checked per photo",
+    "allowed_photo_licenses": ["cc0", "cc-by", "cc-by-sa", "cc-by-nc"],
+    "excluded_photo_licenses": ["all-rights-reserved", "missing"],
+    "cc_by_nc_restriction": "Used only for this explicitly non-commercial demo; remove before commercial distribution."
+  },
+  "biology": {
+    "source": "Animal Diversity Web",
+    "about": "https://animaldiversity.org/about/",
+    "role": "Human-reviewed, attributed habitat and activity summaries; no bulk scraping"
+  }
+}

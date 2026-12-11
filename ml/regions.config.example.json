@@ -1,0 +1,15 @@
+{
+  "regions": [
+    {"code": "IN-MH-PUNE", "name": "Pune district", "state_code": "IN-MH", "district_code": "IN-MH-PUNE", "state": "Maharashtra", "district": "Pune"}
+  ],
+  "species": [],
+  "look_alike_groups": [],
+  "decision_questions": [
+    {"id": "pattern", "prompt": "What body pattern did you notice?", "answers": ["bands", "spots", "plain", "unknown"]},
+    {"id": "head", "prompt": "How did the head look from a distance?", "answers": ["broad", "narrow", "unknown"]},
+    {"id": "size", "prompt": "Approximate length?", "answers": ["under 50 cm", "50–150 cm", "over 150 cm", "unknown"]},
+    {"id": "colour", "prompt": "Main colour?", "answers": ["brown", "black", "green", "other", "unknown"]},
+    {"id": "place", "prompt": "Where was it seen?", "answers": ["indoors", "garden", "farm", "woodland", "unknown"]},
+    {"id": "time", "prompt": "When was it seen?", "answers": ["day", "night", "unknown"]}
+  ]
+}

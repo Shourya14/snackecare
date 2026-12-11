@@ -1,0 +1,350 @@
+{
+  "model_id": "bioclip2_snake_classifier",
+  "model": "imageomics/bioclip-2",
+  "protocol": "frozen image encoder + balanced linear probe",
+  "input_size": 224,
+  "input_layout": "NCHW",
+  "input_normalization": {
+    "rescale": "pixel / 255",
+    "mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ]
+  },
+  "preprocessing_status": "CLIP-style normalization is currently used by inference but was not specified in the supplied label or metrics files; confirm against the ONNX export.",
+  "scores_are_probabilities": true,
+  "abstain_threshold": 0.45,
+  "minimum_margin": 0.0,
+  "calibration_status": "No BioCLIP2 calibration supplied. The 0.45 abstention threshold is provisional and is not a calibrated confidence threshold.",
+  "class_mapping_status": "provided_order_matches_metrics_classes",
+  "output_order_source": "classes recorded with held-out metrics; index is the ONNX output index",
+  "metrics_artifact": "ml/artifacts/india/bioclip2_metrics.json",
+  "labels": [
+    {
+      "index": 0,
+      "species_id": "ahaetulla_borealis",
+      "common_names": {
+        "en": "Northern Western Ghats Vine Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 1,
+      "species_id": "ahaetulla_farnsworthi",
+      "common_names": {
+        "en": "Farnsworth's Vine Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 2,
+      "species_id": "ahaetulla_malabarica",
+      "common_names": {
+        "en": "Malabar Vine Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 3,
+      "species_id": "ahaetulla_oxyrhynca",
+      "common_names": {
+        "en": "Indian Vine Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 4,
+      "species_id": "amphiesma_monticola",
+      "common_names": {
+        "en": "Wynad Keelback"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 5,
+      "species_id": "amphiesma_stolatum",
+      "common_names": {
+        "en": "Buff Striped Keelback"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 6,
+      "species_id": "atretium_schistosum",
+      "common_names": {
+        "en": "Split Keelback"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 7,
+      "species_id": "boiga_beddomei",
+      "common_names": {
+        "en": "Beddome's Cat Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 8,
+      "species_id": "boiga_forsteni",
+      "common_names": {
+        "en": "Forsten's Cat Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 9,
+      "species_id": "boiga_nuchalis",
+      "common_names": {
+        "en": "Collared Cat Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 10,
+      "species_id": "boiga_thackerayi",
+      "common_names": {
+        "en": "Thackeray's cat snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 11,
+      "species_id": "boiga_trigonata",
+      "common_names": {
+        "en": "Common Cat Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 12,
+      "species_id": "bungarus_caeruleus",
+      "common_names": {
+        "en": "Common Krait"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 13,
+      "species_id": "calliophis_nigrescens",
+      "common_names": {
+        "en": "Black Coralsnake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 14,
+      "species_id": "cerberus_rynchops",
+      "common_names": {
+        "en": "Asian Bockadam"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 15,
+      "species_id": "chrysopelea_ornata",
+      "common_names": {
+        "en": "Golden Tree Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 16,
+      "species_id": "coelognathus_helena",
+      "common_names": {
+        "en": "Trinket Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 17,
+      "species_id": "craspedocephalus_anamallensis",
+      "common_names": {
+        "en": "Anamala Pit Viper"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 18,
+      "species_id": "craspedocephalus_gramineus",
+      "common_names": {
+        "en": "Common Bamboo Viper"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 19,
+      "species_id": "craspedocephalus_macrolepis",
+      "common_names": {
+        "en": "Large-scaled Pit Viper"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 20,
+      "species_id": "daboia_russelii",
+      "common_names": {
+        "en": "Russell's Viper"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 21,
+      "species_id": "dendrelaphis_chairecacos",
+      "common_names": {
+        "en": "Karnataka Bronzeback"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 22,
+      "species_id": "dendrelaphis_tristis",
+      "common_names": {
+        "en": "Common Bronzeback Tree Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 23,
+      "species_id": "echis_carinatus",
+      "common_names": {
+        "en": "Saw-scaled Viper"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 24,
+      "species_id": "eryx_conicus",
+      "common_names": {
+        "en": "Rough-scaled Sand Boa"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 25,
+      "species_id": "eryx_johnii",
+      "common_names": {
+        "en": "Red Sand Boa"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 26,
+      "species_id": "eryx_whitakeri",
+      "common_names": {
+        "en": "Whitaker’s sand boa"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 27,
+      "species_id": "hydrophis_schistosus",
+      "common_names": {
+        "en": "Beaked Sea Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 28,
+      "species_id": "hypnale_hypnale",
+      "common_names": {
+        "en": "Hump-nosed Viper"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 29,
+      "species_id": "lycodon_aulicus",
+      "common_names": {
+        "en": "Indian Wolf Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 30,
+      "species_id": "lycodon_travancoricus",
+      "common_names": {
+        "en": "Travancore Wolf Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 31,
+      "species_id": "naja_naja",
+      "common_names": {
+        "en": "Indian Cobra"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 32,
+      "species_id": "oligodon_arnensis",
+      "common_names": {
+        "en": "Banded kukri snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 33,
+      "species_id": "oligodon_russelius",
+      "common_names": {
+        "en": "Russell's Kukri Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 34,
+      "species_id": "oligodon_tillacki",
+      "common_names": {
+        "en": "Tillack's Kukri Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 35,
+      "species_id": "other_snake",
+      "common_names": {
+        "en": "Other snake species"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 36,
+      "species_id": "ptyas_mucosa",
+      "common_names": {
+        "en": "Oriental Rat Snake"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 37,
+      "species_id": "python_molurus",
+      "common_names": {
+        "en": "Indian Python"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 38,
+      "species_id": "rhabdophis_plumbicolor",
+      "common_names": {
+        "en": "Green Keelback"
+      },
+      "medical_significance": "not_reviewed"
+    },
+    {
+      "index": 39,
+      "species_id": "sahyadriophis_beddomei",
+      "common_names": {
+        "en": "Nilgiri keelback"
+      },
+      "medical_significance": "not_reviewed"
+    }
+  ]
+}

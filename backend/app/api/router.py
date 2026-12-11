@@ -9,6 +9,7 @@ from app.modules.hospital_coordination.routes import router as hospital_coordina
 from app.modules.hospital_dashboard.routes import router as hospital_dashboard_router
 from app.modules.medical_passport.routes import router as medical_passport_router
 from app.modules.medical_reports.routes import router as medical_reports_router
+from app.modules.regions.routes import router as regions_router
 from app.modules.snakebite_emergency.routes import router as snakebite_emergency_router
 
 api_router = APIRouter()
@@ -21,4 +22,5 @@ api_router.include_router(hospital_coordination_router)
 api_router.include_router(hospital_dashboard_router)
 api_router.include_router(medical_passport_router)
 api_router.include_router(medical_reports_router)
+api_router.include_router(regions_router)
 api_router.include_router(snakebite_emergency_router)

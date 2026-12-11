@@ -1,0 +1,261 @@
+[
+  {
+    "code": "IN-AN",
+    "name": "Andaman and Nicobar Islands",
+    "state": "Andaman and Nicobar Islands",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-AP",
+    "name": "Andhra Pradesh",
+    "state": "Andhra Pradesh",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-AR",
+    "name": "Arunachal Pradesh",
+    "state": "Arunachal Pradesh",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-AS",
+    "name": "Assam",
+    "state": "Assam",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-BR",
+    "name": "Bihar",
+    "state": "Bihar",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-CH",
+    "name": "Chandigarh",
+    "state": "Chandigarh",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-CT",
+    "name": "Chhattisgarh",
+    "state": "Chhattisgarh",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-DH",
+    "name": "Dadra and Nagar Haveli and Daman and Diu",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-DL",
+    "name": "Delhi",
+    "state": "Delhi",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-GA",
+    "name": "Goa",
+    "state": "Goa",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-GJ",
+    "name": "Gujarat",
+    "state": "Gujarat",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-HR",
+    "name": "Haryana",
+    "state": "Haryana",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-HP",
+    "name": "Himachal Pradesh",
+    "state": "Himachal Pradesh",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-JK",
+    "name": "Jammu and Kashmir",
+    "state": "Jammu and Kashmir",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-JH",
+    "name": "Jharkhand",
+    "state": "Jharkhand",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-KA",
+    "name": "Karnataka",
+    "state": "Karnataka",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-KL",
+    "name": "Kerala",
+    "state": "Kerala",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-LA",
+    "name": "Ladakh",
+    "state": "Ladakh",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-LD",
+    "name": "Lakshadweep",
+    "state": "Lakshadweep",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-MP",
+    "name": "Madhya Pradesh",
+    "state": "Madhya Pradesh",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-MH-PUNE",
+    "name": "Pune district",
+    "state": "Maharashtra",
+    "district": "Pune",
+    "level": "district"
+  },
+  {
+    "code": "IN-MH",
+    "name": "Maharashtra",
+    "state": "Maharashtra",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-MN",
+    "name": "Manipur",
+    "state": "Manipur",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-ML",
+    "name": "Meghalaya",
+    "state": "Meghalaya",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-MZ",
+    "name": "Mizoram",
+    "state": "Mizoram",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-NL",
+    "name": "Nagaland",
+    "state": "Nagaland",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-OR",
+    "name": "Odisha",
+    "state": "Odisha",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-PY",
+    "name": "Puducherry",
+    "state": "Puducherry",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-PB",
+    "name": "Punjab",
+    "state": "Punjab",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-RJ",
+    "name": "Rajasthan",
+    "state": "Rajasthan",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-SK",
+    "name": "Sikkim",
+    "state": "Sikkim",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-TN",
+    "name": "Tamil Nadu",
+    "state": "Tamil Nadu",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-TG",
+    "name": "Telangana",
+    "state": "Telangana",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-TR",
+    "name": "Tripura",
+    "state": "Tripura",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-UP",
+    "name": "Uttar Pradesh",
+    "state": "Uttar Pradesh",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-UT",
+    "name": "Uttarakhand",
+    "state": "Uttarakhand",
+    "district": "",
+    "level": "state"
+  },
+  {
+    "code": "IN-WB",
+    "name": "West Bengal",
+    "state": "West Bengal",
+    "district": "",
+    "level": "state"
+  }
+]

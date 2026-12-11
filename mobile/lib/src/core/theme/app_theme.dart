@@ -5,14 +5,34 @@ class AppTheme {
 
   // SnakeCare AI Design System — Calm Clinical Authority tokens
   static const Color primary = Color(0xFF973311);
+  static const Color onPrimary = Color(0xFFFFFFFF);
   static const Color primaryContainer = Color(0xFFB84A27);
   static const Color onPrimaryContainer = Color(0xFFFFECE7);
+  static const Color primaryFixed = Color(0xFFFFDAD0);
+  static const Color primaryFixedDim = Color(0xFFFFB59F);
+  static const Color onPrimaryFixed = Color(0xFF3A0B00);
+  static const Color onPrimaryFixedVariant = Color(0xFF792304);
+
   static const Color secondary = Color(0xFF1D6A51);
+  static const Color onSecondary = Color(0xFFFFFFFF);
   static const Color secondaryContainer = Color(0xFFA7F2D2);
   static const Color onSecondaryContainer = Color(0xFF003828);
+  static const Color secondaryFixed = Color(0xFFA7F2D2);
+  static const Color secondaryFixedDim = Color(0xFF8CD5B7);
+  static const Color onSecondaryFixed = Color(0xFF002116);
+  static const Color onSecondaryFixedVariant = Color(0xFF00513B);
+
   static const Color tertiary = Color(0xFF005C7A);
+  static const Color onTertiary = Color(0xFFFFFFFF);
   static const Color tertiaryContainer = Color(0xFFE1F3FF);
   static const Color onTertiaryContainer = Color(0xFF003547);
+  static const Color tertiaryFixed = Color(0xFFC5E7FF);
+  static const Color tertiaryFixedDim = Color(0xFF7DD1FA);
+  static const Color onTertiaryFixed = Color(0xFF001E2B);
+  static const Color onTertiaryFixedVariant = Color(0xFF00455D);
+
+  static const Color error = Color(0xFFBA1A1A);
+  static const Color onError = Color(0xFFFFFFFF);
   static const Color emergencyRed = Color(0xFFBA1A1A);
   static const Color errorContainer = Color(0xFFFFDAD6);
   static const Color onErrorContainer = Color(0xFF93000A);
@@ -23,6 +43,9 @@ class AppTheme {
   static const Color surface = Color(0xFFFCF9F7);
   static const Color surfaceContainerLow = Color(0xFFF6F3F1);
   static const Color surfaceContainer = Color(0xFFF0EDEB);
+  static const Color surfaceContainerHigh = Color(0xFFEAE8E6);
+  static const Color surfaceContainerHighest = Color(0xFFE5E2E0);
+  static const Color surfaceVariant = Color(0xFFFCDCD3);
   static const Color surfaceContainerLowest = Color(0xFFFFFFFF);
   static const Color onSurface = Color(0xFF1B1C1B);
   static const Color onSurfaceVariant = Color(0xFF57423C);

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "reviewed_at": null,
+  "review_status": "requires_clinical_reviewer_signoff_before_release",
+  "source_basis": [
+    "WHO South-East Asia snakebite guidelines (linked in docs/module-05/README.md)",
+    "Government of India Standard Treatment Guidelines (linked in docs/module-05/README.md)"
+  ],
+  "species": [
+    {"species_id": "naja_naja", "medical_significance": "medically_important", "common_names": {"en": "Spectacled cobra"}},
+    {"species_id": "bungarus_caeruleus", "medical_significance": "medically_important", "common_names": {"en": "Common krait"}},
+    {"species_id": "daboia_russelii", "medical_significance": "medically_important", "common_names": {"en": "Russell's viper"}},
+    {"species_id": "echis_carinatus", "medical_significance": "medically_important", "common_names": {"en": "Saw-scaled viper"}}
+  ]
+}

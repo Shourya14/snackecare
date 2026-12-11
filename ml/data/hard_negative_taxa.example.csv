@@ -1,0 +1,5 @@
+species_id,scientific_name,label,source_note
+varanus_bengalensis,Varanus bengalensis,not_a_snake,GBIF India taxon; iNaturalist Research Grade images
+eutropis_carinata,Eutropis carinata,not_a_snake,GBIF India taxon; iNaturalist Research Grade images
+anguilla_bengalensis,Anguilla bengalensis,not_a_snake,GBIF India taxon; iNaturalist Research Grade images
+earthworm_taxon,REPLACE_WITH_REVIEWED_LOCAL_EARTHWORM_TAXON,not_a_snake,Resolve an accepted India taxon through GBIF before use

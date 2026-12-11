@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "region": {
+    "code": "IN-JK",
+    "name": "Jammu and Kashmir",
+    "state_code": "IN-JK",
+    "district_code": null
+  },
+  "species": [
+    {
+      "species_id": "ptyas_mucosa",
+      "scientific_name": "Ptyas mucosa",
+      "common_names": {
+        "en": "Oriental Rat Snake"
+      },
+      "medical_significance": "not_reviewed",
+      "region_level": "state",
+      "region_code": "IN-JK",
+      "status": "recorded",
+      "occurrence_count": 2,
+      "last_observed_year": null,
+      "source": "GBIF occurrence search API; counts are records, not abundance",
+      "visual_features": [
+        "Visual details have not been locally reviewed.",
+        "Do not approach or handle the snake."
+      ],
+      "size": "Not reviewed for this offline pack",
+      "habitat": "Not reviewed for this offline pack",
+      "active_time": "Not reviewed for this offline pack",
+      "photo": {
+        "asset": "assets/regions/photos/ptyas_mucosa.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "author": "no rights reserved",
+        "source_url": "https://www.inaturalist.org/observations/418266678",
+        "attribution": "Photo: no rights reserved · CC0 · https://www.inaturalist.org/observations/418266678"
+      },
+      "attribution": "Photo: no rights reserved · CC0 · https://www.inaturalist.org/observations/418266678",
+      "decision_tags": {}
+    },
+    {
+      "species_id": "naja_naja",
+      "scientific_name": "Naja naja",
+      "common_names": {
+        "en": "Indian Cobra"
+      },
+      "medical_significance": "not_reviewed",
+      "region_level": "state",
+      "region_code": "IN-JK",
+      "status": "recorded",
+      "occurrence_count": 3,
+      "last_observed_year": null,
+      "source": "GBIF occurrence search API; counts are records, not abundance",
+      "visual_features": [
+        "Visual details have not been locally reviewed.",
+        "Do not approach or handle the snake."
+      ],
+      "size": "Not reviewed for this offline pack",
+      "habitat": "Not reviewed for this offline pack",
+      "active_time": "Not reviewed for this offline pack",
+      "photo": {
+        "asset": "assets/regions/photos/naja_naja.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "author": "no rights reserved",
+        "source_url": "https://www.inaturalist.org/observations/418276295",
+        "attribution": "Photo: no rights reserved · CC0 · https://www.inaturalist.org/observations/418276295"
+      },
+      "attribution": "Photo: no rights reserved · CC0 · https://www.inaturalist.org/observations/418276295",
+      "decision_tags": {}
+    },
+    {
+      "species_id": "daboia_russelii",
+      "scientific_name": "Daboia russelii",
+      "common_names": {
+        "en": "Russell's Viper"
+      },
+      "medical_significance": "not_reviewed",
+      "region_level": "state",
+      "region_code": "IN-JK",
+      "status": "recorded",
+      "occurrence_count": 4,
+      "last_observed_year": null,
+      "source": "GBIF occurrence search API; counts are records, not abundance",
+      "visual_features": [
+        "Visual details have not been locally reviewed.",
+        "Do not approach or handle the snake."
+      ],
+      "size": "Not reviewed for this offline pack",
+      "habitat": "Not reviewed for this offline pack",
+      "active_time": "Not reviewed for this offline pack",
+      "photo": {
+        "asset": "assets/regions/photos/daboia_russelii.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "author": "no rights reserved",
+        "source_url": "https://www.inaturalist.org/observations/418538517",
+        "attribution": "Photo: no rights reserved · CC0 · https://www.inaturalist.org/observations/418538517"
+      },
+      "attribution": "Photo: no rights reserved · CC0 · https://www.inaturalist.org/observations/418538517",
+      "decision_tags": {}
+    },
+    {
+      "species_id": "coelognathus_helena",
+      "scientific_name": "Coelognathus helena",
+      "common_names": {
+        "en": "Trinket Snake"
+      },
+      "medical_significance": "not_reviewed",
+      "region_level": "state",
+      "region_code": "IN-JK",
+      "status": "recorded",
+      "occurrence_count": 1,
+      "last_observed_year": null,
+      "source": "GBIF occurrence search API; counts are records, not abundance",
+      "visual_features": [
+        "Visual details have not been locally reviewed.",
+        "Do not approach or handle the snake."
+      ],
+      "size": "Not reviewed for this offline pack",
+      "habitat": "Not reviewed for this offline pack",
+      "active_time": "Not reviewed for this offline pack",
+      "photo": {
+        "asset": "assets/regions/photos/coelognathus_helena.jpg",
+        "license": "CC-BY",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "author": "(c) Riyan Konkath, some rights reserved (CC BY)",
+        "source_url": "https://www.inaturalist.org/observations/417355365",
+        "attribution": "Photo: (c) Riyan Konkath, some rights reserved (CC BY) · CC-BY · https://www.inaturalist.org/observations/417355365"
+      },
+      "attribution": "Photo: (c) Riyan Konkath, some rights reserved (CC BY) · CC-BY · https://www.inaturalist.org/observations/417355365",
+      "decision_tags": {}
+    },
+    {
+      "species_id": "dendrelaphis_tristis",
+      "scientific_name": "Dendrelaphis tristis",
+      "common_names": {
+        "en": "Common Bronzeback Tree Snake"
+      },
+      "medical_significance": "not_reviewed",
+      "region_level": "state",
+      "region_code": "IN-JK",
+      "status": "recorded",
+      "occurrence_count": 2,
+      "last_observed_year": null,
+      "source": "GBIF occurrence search API; counts are records, not abundance",
+      "visual_features": [
+        "Visual details have not been locally reviewed.",
+        "Do not approach or handle the snake."
+      ],
+      "size": "Not reviewed for this offline pack",
+      "habitat": "Not reviewed for this offline pack",
+      "active_time": "Not reviewed for this offline pack",
+      "photo": {
+        "asset": "assets/regions/photos/dendrelaphis_tristis.jpg",
+        "license": "CC-BY",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "author": "(c) Hopeland, some rights reserved (CC BY)",
+        "source_url": "https://www.inaturalist.org/observations/400379520",
+        "attribution": "Photo: (c) Hopeland, some rights reserved (CC BY) · CC-BY · https://www.inaturalist.org/observations/400379520"
+      },
+      "attribution": "Photo: (c) Hopeland, some rights reserved (CC BY) · CC-BY · https://www.inaturalist.org/observations/400379520",
+      "decision_tags": {}
+    },
+    {
+      "species_id": "echis_carinatus",
+      "scientific_name": "Echis carinatus",
+      "common_names": {
+        "en": "Saw-scaled Viper"
+      },
+      "medical_significance": "not_reviewed",
+      "region_level": "state",
+      "region_code": "IN-JK",
+      "status": "possible",
+      "occurrence_count": 0,
+      "last_observed_year": null,
+      "source": "GBIF occurrence search API; counts are records, not abundance",
+      "visual_features": [
+        "Visual details have not been locally reviewed.",
+        "Do not approach or handle the snake."
+      ],
+      "size": "Not reviewed for this offline pack",
+      "habitat": "Not reviewed for this offline pack",
+      "active_time": "Not reviewed for this offline pack",
+      "photo": {
+        "asset": "assets/regions/photos/echis_carinatus.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "author": "no rights reserved",
+        "source_url": "https://www.inaturalist.org/observations/415582856",
+        "attribution": "Photo: no rights reserved · CC0 · https://www.inaturalist.org/observations/415582856"
+      },
+      "attribution": "Photo: no rights reserved · CC0 · https://www.inaturalist.org/observations/415582856",
+      "decision_tags": {}
+    },
+    {
+      "species_id": "bungarus_caeruleus",
+      "scientific_name": "Bungarus caeruleus",
+      "common_names": {
+        "en": "Common Krait"
+      },
+      "medical_significance": "not_reviewed",
+      "region_level": "state",
+      "region_code": "IN-JK",
+      "status": "possible",
+      "occurrence_count": 0,
+      "last_observed_year": null,
+      "source": "GBIF occurrence search API; counts are records, not abundance",
+      "visual_features": [
+        "Visual details have not been locally reviewed.",
+        "Do not approach or handle the snake."
+      ],
+      "size": "Not reviewed for this offline pack",
+      "habitat": "Not reviewed for this offline pack",
+      "active_time": "Not reviewed for this offline pack",
+      "photo": {
+        "asset": "assets/regions/photos/bungarus_caeruleus.jpg",
+        "license": "CC-BY",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "author": "(c) Fippe, some rights reserved (CC BY)",
+        "source_url": "https://www.inaturalist.org/observations/413804079",
+        "attribution": "Photo: (c) Fippe, some rights reserved (CC BY) · CC-BY · https://www.inaturalist.org/observations/413804079"
+      },
+      "attribution": "Photo: (c) Fippe, some rights reserved (CC BY) · CC-BY · https://www.inaturalist.org/observations/413804079",
+      "decision_tags": {}
+    },
+    {
+      "species_id": "boiga_trigonata",
+      "scientific_name": "Boiga trigonata",
+      "common_names": {
+        "en": "Common Cat Snake"
+      },
+      "medical_significance": "not_reviewed",
+      "region_level": "state",
+      "region_code": "IN-JK",
+      "status": "recorded",
+      "occurrence_count": 1,
+      "last_observed_year": null,
+      "source": "GBIF occurrence search API; counts are records, not abundance",
+      "visual_features": [
+        "Visual details have not been locally reviewed.",
+        "Do not approach or handle the snake."
+      ],
+      "size": "Not reviewed for this offline pack",
+      "habitat": "Not reviewed for this offline pack",
+      "active_time": "Not reviewed for this offline pack",
+      "photo": {
+        "asset": "assets/regions/photos/boiga_trigonata.jpg",
+        "license": "CC-BY-NC",
+        "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "author": "(c) Kartik Sundar, some rights reserved (CC BY-NC)",
+        "source_url": "https://www.inaturalist.org/observations/415112485",
+        "attribution": "Photo: (c) Kartik Sundar, some rights reserved (CC BY-NC) · CC-BY-NC · https://www.inaturalist.org/observations/415112485"
+      },
+      "attribution": "Photo: (c) Kartik Sundar, some rights reserved (CC BY-NC) · CC-BY-NC · https://www.inaturalist.org/observations/415112485",
+      "decision_tags": {}
+    }
+  ],
+  "look_alike_groups": [],
+  "decision_questions": [
+    {
+      "id": "pattern",
+      "prompt": "What body pattern did you notice?",
+      "answers": [
+        "bands",
+        "spots",
+        "plain",
+        "unknown"
+      ]
+    },
+    {
+      "id": "head",
+      "prompt": "How did the head look from a distance?",
+      "answers": [
+        "broad",
+        "narrow",
+        "unknown"
+      ]
+    },
+    {
+      "id": "size",
+      "prompt": "Approximate length?",
+      "answers": [
+        "under 50 cm",
+        "50–150 cm",
+        "over 150 cm",
+        "unknown"
+      ]
+    },
+    {
+      "id": "colour",
+      "prompt": "Main colour?",
+      "answers": [
+        "brown",
+        "black",
+        "green",
+        "other",
+        "unknown"
+      ]
+    },
+    {
+      "id": "place",
+      "prompt": "Where was it seen?",
+      "answers": [
+        "indoors",
+        "garden",
+        "farm",
+        "woodland",
+        "unknown"
+      ]
+    },
+    {
+      "id": "time",
+      "prompt": "When was it seen?",
+      "answers": [
+        "day",
+        "night",
+        "unknown"
+      ]
+    }
+  ],
+  "sources": [
+    "GBIF occurrence search API; fetched 2026-12-07",
+    "iNaturalist Research Grade exemplar photos from the existing license-filtered dataset; CC BY-NC use is non-commercial-demo-only"
+  ],
+  "data_note": "Occurrence data are incomplete and observer-biased; no record does not establish absence. Species details and look-alike notes are awaiting local expert review."
+}

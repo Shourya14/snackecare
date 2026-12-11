@@ -9,12 +9,22 @@ import 'package:snakecare_mobile/src/features/auth/presentation/auth_controller.
 import 'package:snakecare_mobile/src/features/auth/presentation/user_management_screen.dart';
 import 'package:snakecare_mobile/src/features/doctor_workspace/presentation/doctor_workspace_screen.dart';
 import 'package:snakecare_mobile/src/features/emergency_handoff/presentation/emergency_handoff_screen.dart';
+import 'package:snakecare_mobile/src/features/first_aid/presentation/first_aid_flashcards_screen.dart';
+import 'package:snakecare_mobile/src/features/first_aid/presentation/first_aid_guide_screen.dart';
 import 'package:snakecare_mobile/src/features/hospital_coordination/presentation/hospital_coordination_landing_screen.dart';
+import 'package:snakecare_mobile/src/features/hospital_coordination/presentation/nearby_hospitals_screen.dart';
 import 'package:snakecare_mobile/src/features/hospital_dashboard/presentation/hospital_dashboard_screen.dart';
 import 'package:snakecare_mobile/src/features/medical_passport/presentation/medical_passport_screen.dart';
+import 'package:snakecare_mobile/src/features/medical_passport/presentation/scanned_patient_passport_screen.dart';
 import 'package:snakecare_mobile/src/features/medical_reports/presentation/medical_reports_screen.dart';
 import 'package:snakecare_mobile/src/features/offline_resilience/presentation/offline_resilience_screen.dart';
+import 'package:snakecare_mobile/src/features/qr_scanner/presentation/medical_passport_qr_scanner_modal.dart';
+import 'package:snakecare_mobile/src/features/regional_identifier/presentation/regional_identifier_screen.dart';
+import 'package:snakecare_mobile/src/features/snakebite_emergency/presentation/guardian_sos_mode_screen.dart';
+import 'package:snakecare_mobile/src/features/snakebite_emergency/presentation/quick_sos_screen.dart';
 import 'package:snakecare_mobile/src/features/snakebite_emergency/presentation/snakebite_emergency_screen.dart';
+import 'package:snakecare_mobile/src/features/snakebite_emergency/presentation/triage_calculator_screen.dart';
+import 'package:snakecare_mobile/src/features/species_identification/presentation/photo_species_identification_screen.dart';
 import 'package:snakecare_mobile/src/features/system_status/presentation/system_status_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -293,6 +303,28 @@ class _RoleShellScaffoldState extends ConsumerState<RoleShellScaffold> {
         ],
       ),
       actions: [
+        if (user.role == UserRole.doctor || user.role == UserRole.hospitalAdmin)
+          IconButton(
+            onPressed: () async {
+              final decoded = await showModalBottomSheet<DecodedPatientPassport>(
+                context: context,
+                isScrollControlled: true,
+                builder: (_) => const MedicalPassportQrScannerModal(),
+              );
+              if (decoded != null && context.mounted) {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ScannedPatientPassportScreen(
+                      passport: decoded,
+                      currentRole: user.role,
+                    ),
+                  ),
+                );
+              }
+            },
+            icon: const Icon(Icons.qr_code_scanner),
+            tooltip: 'Scan Patient Passport QR',
+          ),
         if (user.role == UserRole.patient)
           Padding(
             padding: const EdgeInsets.only(right: 4),
@@ -456,6 +488,126 @@ class PatientEmergencyHub extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         _EmergencyActionTile(
+          icon: Icons.healing_outlined,
+          iconBg: colors.secondaryContainer,
+          iconColor: colors.onSecondaryContainer,
+          title: 'First aid guide & video',
+          subtitle: 'WHO steps & offline bundled video guidance',
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => FirstAidGuideScreen(
+                accessToken: session.accessToken,
+                session: session,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        _EmergencyActionTile(
+          icon: Icons.style_outlined,
+          iconBg: colors.secondaryContainer,
+          iconColor: colors.onSecondaryContainer,
+          title: '4-4-4 Calm breathing & flashcards',
+          subtitle: 'Interactive calming timer & step-by-step cards',
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => FirstAidFlashcardsScreen(
+                accessToken: session.accessToken,
+                session: session,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        _EmergencyActionTile(
+          icon: Icons.calculate_outlined,
+          iconBg: colors.errorContainer,
+          iconColor: colors.onErrorContainer,
+          title: 'Offline triage calculator',
+          subtitle: 'Voice & symptom risk score with 112 call sheet',
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => TriageCalculatorScreen(
+                accessToken: session.accessToken,
+                session: session,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        _EmergencyActionTile(
+          icon: Icons.camera_alt_outlined,
+          iconBg: colors.tertiaryContainer,
+          iconColor: colors.onTertiaryContainer,
+          title: 'Photo snake identification',
+          subtitle: 'On-device AI species matcher (advisory)',
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => PhotoSpeciesIdentificationScreen(
+                onEmergencyHelp: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        SnakebiteEmergencyScreen(accessToken: session.accessToken),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        _EmergencyActionTile(
+          icon: Icons.map_outlined,
+          iconBg: colors.tertiaryContainer,
+          iconColor: colors.onTertiaryContainer,
+          title: 'Regional snake identifier',
+          subtitle: '37 Indian state/UT packs with reference photos',
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => RegionalIdentifierScreen(
+                onEmergencyHelp: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        SnakebiteEmergencyScreen(accessToken: session.accessToken),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        _EmergencyActionTile(
+          icon: Icons.sos_outlined,
+          iconBg: colors.errorContainer,
+          iconColor: colors.onErrorContainer,
+          title: 'Quick SOS & Guardian mode',
+          subtitle: 'SMS templates, GPS beacon & voice SOS loop',
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => QuickSosScreen(
+                accessToken: session.accessToken,
+                session: session,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        _EmergencyActionTile(
+          icon: Icons.local_hospital_outlined,
+          iconBg: colors.secondaryContainer,
+          iconColor: colors.onSecondaryContainer,
+          title: 'Nearby ranked hospitals',
+          subtitle: 'Distance, ASV stock & ICU readiness filters',
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => NearbyHospitalsScreen(
+                accessToken: session.accessToken,
+                session: session,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        _EmergencyActionTile(
           icon: Icons.medical_information_outlined,
           iconBg: colors.errorContainer,
           iconColor: colors.onErrorContainer,
@@ -492,6 +644,19 @@ class PatientEmergencyHub extends StatelessWidget {
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => const OfflineResilienceScreen(),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        _EmergencyActionTile(
+          icon: Icons.hearing_outlined,
+          iconBg: colors.errorContainer,
+          iconColor: colors.onErrorContainer,
+          title: 'Unconscious / Guardian SOS loop',
+          subtitle: 'Auto-speaking GPS & emergency script for bystanders',
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const GuardianSosModeScreen(),
             ),
           ),
         ),

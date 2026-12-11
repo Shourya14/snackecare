@@ -1,0 +1,11 @@
+{
+  "taxa": [
+    {"species_id": "varanus_bengalensis", "scientific_name": "Varanus bengalensis", "label": "not_a_snake"},
+    {"species_id": "eutropis_carinata", "scientific_name": "Eutropis carinata", "label": "not_a_snake"},
+    {"species_id": "anguilla_bengalensis", "scientific_name": "Anguilla bengalensis", "label": "not_a_snake"},
+    {"species_id": "metaphire_posthuma", "scientific_name": "Metaphire posthuma", "label": "not_a_snake"}
+  ],
+  "custom_negative_images": [
+    {"class": "not_a_snake", "kind": "rope", "instructions": "Add only locally captured or independently licensed images with per-image source and author records."}
+  ]
+}

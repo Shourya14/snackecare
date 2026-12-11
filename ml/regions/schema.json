@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SnakeCare region pack",
+  "type": "object",
+  "required": ["schema_version", "region", "species", "look_alike_groups", "decision_questions"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1},
+    "region": {"type": "object", "required": ["code", "name", "state_code", "district_code"]},
+    "species": {"type": "array", "items": {"$ref": "#/$defs/species"}},
+    "look_alike_groups": {"type": "array"},
+    "decision_questions": {"type": "array", "minItems": 4, "maxItems": 6},
+    "sources": {"type": "array"}
+  },
+  "$defs": {
+    "species": {
+      "type": "object",
+      "required": ["species_id", "region_level", "region_code", "status", "occurrence_count", "last_observed_year", "source", "medical_significance", "common_names", "visual_features", "size", "habitat", "active_time", "photo", "attribution"],
+      "properties": {
+        "region_level": {"enum": ["state", "district"]},
+        "status": {"enum": ["recorded", "possible"]},
+        "occurrence_count": {"type": "integer", "minimum": 0},
+        "last_observed_year": {"type": ["integer", "null"]},
+        "visual_features": {"type": "array", "minItems": 2, "maxItems": 3},
+        "common_names": {"type": "object"},
+        "photo": {"type": "object", "required": ["asset", "license", "author", "source_url"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "@@locale": "en",
+  "appName": "SnakeCare",
+  "@appName": {
+    "description": "App branding name"
+  },
+  "appTagline": "Emergency Snakebite Decision Support",
+  "@appTagline": {
+    "description": "App tagline"
+  },
+  "verifiedPortal": "Verified Clinical Portal",
+  "@verifiedPortal": {
+    "description": "Portal badge label"
+  },
+  "whoIsUsingSnakeCare": "Who is using SnakeCare?",
+  "@whoIsUsingSnakeCare": {
+    "description": "Role selector title"
+  },
+  "roleSelectorSubtitle": "Sign in to access mission-critical tools tailored to your operational responsibilities.",
+  "@roleSelectorSubtitle": {
+    "description": "Role selector subtitle"
+  },
+  "patientBystander": "Patient / Bystander",
+  "@patientBystander": {
+    "description": "Role label for patient"
+  },
+  "patientSubtitle": "Immediate Help & SOS",
+  "@patientSubtitle": {
+    "description": "Role subtitle for patient"
+  },
+  "patientDesc": "Urgent emergency assistance, 1-tap SOS broadcast, step-by-step bite first aid, and locating antivenom-equipped hospitals.",
+  "@patientDesc": {
+    "description": "Role description for patient"
+  },
+  "ambulanceDriver": "Ambulance Driver / EMS",
+  "@ambulanceDriver": {
+    "description": "Role label for ambulance driver"
+  },
+  "ambulanceSubtitle": "Emergency Dispatch & Nav",
+  "@ambulanceSubtitle": {
+    "description": "Role subtitle for ambulance driver"
+  },
+  "ambulanceDesc": "Active dispatch alerts, QR patient scanning, real-time GPS tracking, bed availability routing, and patient pre-arrival vitals handoff.",
+  "@ambulanceDesc": {
+    "description": "Role description for ambulance driver"
+  },
+  "hospitalStaff": "Hospital Authority / Staff",
+  "@hospitalStaff": {
+    "description": "Role label for hospital staff"
+  },
+  "hospitalStaffSubtitle": "ASV Stock & Triage Intake",
+  "@hospitalStaffSubtitle": {
+    "description": "Role subtitle for hospital staff"
+  },
+  "hospitalStaffDesc": "Antivenom inventory logging, batch expiry tracking, emergency bed status, pre-arrival patient notifications, and admission intake triage.",
+  "@hospitalStaffDesc": {
+    "description": "Role description for hospital staff"
+  },
+  "doctorToxicologist": "Attending Doctor / Toxicologist",
+  "@doctorToxicologist": {
+    "description": "Role label for doctor"
+  },
+  "doctorSubtitle": "Clinical & Patient Records",
+  "@doctorSubtitle": {
+    "description": "Role subtitle for doctor"
+  },
+  "doctorDesc": "20WBCT clotting timer, ASV dosage calculator, neurotoxic/hemotoxic protocol trees, reaction management, and tele-toxicology consultation.",
+  "@doctorDesc": {
+    "description": "Role description for doctor"
+  },
+  "governmentAdmin": "Regional Health Official",
+  "@governmentAdmin": {
+    "description": "Role label for health admin"
+  },
+  "governmentSubtitle": "Surveillance & Supply Chain",
+  "@governmentSubtitle": {
+    "description": "Role subtitle for health admin"
+  },
+  "governmentDesc": "District-wide snakebite heatmaps, antivenom supply redistribution, cold chain monitoring, high-risk cluster warnings, and mortality auditing.",
+  "@governmentDesc": {
+    "description": "Role description for health admin"
+  },
+  "signIn": "Sign in to SnakeCare",
+  "@signIn": {
+    "description": "Sign in button text"
+  },
+  "signOut": "Sign Out",
+  "@signOut": {
+    "description": "Sign out tooltip"
+  },
+  "signInSecurely": "Sign in securely",
+  "@signInSecurely": {
+    "description": "Button to submit sign in"
+  },
+  "createAccount": "Create patient account",
+  "@createAccount": {
+    "description": "Create account button"
+  },
+  "alreadyRegistered": "Already registered? Sign in",
+  "@alreadyRegistered": {
+    "description": "Toggle to sign in"
+  },
+  "newPatient": "New patient? Create an account",
+  "@newPatient": {
+    "description": "Toggle to register"
+  },
+  "continueWithGoogle": "Continue with Google",
+  "@continueWithGoogle": {
+    "description": "Google auth button"
+  },
+  "continueWithPhone": "Continue with phone",
+  "@continueWithPhone": {
+    "description": "Phone auth button"
+  },
+  "emailAddress": "Email address",
+  "@emailAddress": {
+    "description": "Email field label"
+  },
+  "password": "Password",
+  "@password": {
+    "description": "Password field label"
+  },
+  "emergencyPrompt": "Experiencing an immediate bite emergency right now?",
+  "@emergencyPrompt": {
+    "description": "Emergency prompt text"
+  },
+  "dial112": "Dial 112 directly",
+  "@dial112": {
+    "description": "Emergency 112 dial text"
+  },
+  "emergencyCall112": "Call 112 Emergency",
+  "@emergencyCall112": {
+    "description": "Emergency call button label"
+  },
+  "prepare112Call": "Prepare 112 Call Script",
+  "@prepare112Call": {
+    "description": "Prepare call script button"
+  },
+  "guardianSosMode": "Guardian 1-Tap SOS",
+  "@guardianSosMode": {
+    "description": "Guardian SOS button"
+  },
+  "stayCalm": "Stay Calm • Immobilize • Call 112",
+  "@stayCalm": {
+    "description": "Reassurance slogan"
+  },
+  "reassuranceVoice": "Stay calm. Keep the bitten limb completely still and below heart level. Medical assistance is ready.",
+  "@reassuranceVoice": {
+    "description": "Voice audio reassurance text"
+  },
+  "voiceGuidance": "Voice Assistance & Language",
+  "@voiceGuidance": {
+    "description": "Voice guidance button"
+  },
+  "playVoiceGuidance": "Play Voice Guidance",
+  "@playVoiceGuidance": {
+    "description": "Play voice reassurance button"
+  },
+  "selectLanguage": "Select Language",
+  "@selectLanguage": {
+    "description": "Select language modal title"
+  },
+  "changeLanguage": "Change Language",
+  "@changeLanguage": {
+    "description": "Change language label"
+  },
+  "biteClock": "Bite Clock",
+  "@biteClock": {
+    "description": "Elapsed time since bite"
+  },
+  "offlineFirstAid": "Offline First Aid Guide",
+  "@offlineFirstAid": {
+    "description": "First aid guide card title"
+  },
+  "firstAidDosDonts": "Essential DOs & DONTs for Snakebite",
+  "@firstAidDosDonts": {
+    "description": "First aid subtitle"
+  },
+  "dosTitle": "WHAT TO DO IMMEDIATELY (DOs)",
+  "@dosTitle": {
+    "description": "DOs section header"
+  },
+  "dontsTitle": "WHAT NEVER TO DO (DONTs)",
+  "@dontsTitle": {
+    "description": "DONTs section header"
+  },
+  "nearbyHospitals": "Nearby ASV Hospitals",
+  "@nearbyHospitals": {
+    "description": "Nearby hospitals label"
+  },
+  "medicalPassport": "Medical Passport & History",
+  "@medicalPassport": {
+    "description": "Medical passport navigation"
+  },
+  "bookAmbulance": "Book ALS Ambulance",
+  "@bookAmbulance": {
+    "description": "Ambulance booking action"
+  },
+  "trackAmbulance": "Track Ambulance Live",
+  "@trackAmbulance": {
+    "description": "Ambulance tracking action"
+  },
+  "triageAssessment": "Emergency Triage Assessment",
+  "@triageAssessment": {
+    "description": "Triage assessment button"
+  },
+  "medicalReports": "Medical & Lab Reports",
+  "@medicalReports": {
+    "description": "Medical reports button"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel action"
+  },
+  "confirm": "Confirm",
+  "@confirm": {
+    "description": "Confirm action"
+  },
+  "continueText": "Continue",
+  "@continueText": {
+    "description": "Continue action"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Save action"
+  },
+  "close": "Close",
+  "@close": {
+    "description": "Close action"
+  },
+  "familyHeritableDiseases": "Family Heritable Diseases & Genetics",
+  "@familyHeritableDiseases": {
+    "description": "Family Heritable Diseases section title"
+  },
+  "heritableDiseaseSubtitle": "Inherited conditions & clinical genetic traits",
+  "@heritableDiseaseSubtitle": {
+    "description": "Heritable conditions subtitle"
+  },
+  "videoTutorial": "Emergency First Aid Video",
+  "@videoTutorial": {
+    "description": "First aid video tutorial title"
+  },
+  "watchOnYouTube": "Watch Full Video on YouTube",
+  "@watchOnYouTube": {
+    "description": "YouTube video link button"
+  },
+  "offlineVideoReady": "100% Offline Video Ready",
+  "@offlineVideoReady": {
+    "description": "Offline video badge"
+  },
+  "videoGuideDescription": "Step-by-step video demonstration of snakebite immobilization and first aid.",
+  "@videoGuideDescription": {
+    "description": "Video tutorial description"
+  },
+  "emergencyReady": "Emergency Ready",
+  "@emergencyReady": {
+    "description": "Emergency ready badge"
+  },
+  "preClearedAntivenom": "Pre-cleared for antivenom triage protocols",
+  "@preClearedAntivenom": {
+    "description": "Pre cleared protocol subtitle"
+  },
+  "bloodGroup": "Blood Group",
+  "@bloodGroup": {
+    "description": "Blood group label"
+  },
+  "allergies": "Allergies",
+  "@allergies": {
+    "description": "Allergies label"
+  },
+  "currentMedications": "Current Medications",
+  "@currentMedications": {
+    "description": "Medications label"
+  },
+  "medicalConditions": "Medical Conditions",
+  "@medicalConditions": {
+    "description": "Conditions label"
+  },
+  "emergencyContact": "Emergency Contact",
+  "@emergencyContact": {
+    "description": "Emergency contact label"
+  },
+  "insuranceCoverage": "Insurance & TPA Coverage",
+  "@insuranceCoverage": {
+    "description": "Insurance coverage header"
+  },
+  "clinicalScanToken": "Clinical Scan Token (QR)",
+  "@clinicalScanToken": {
+    "description": "Clinical scan token title"
+  },
+  "whoApproved": "WHO Protocol Approved",
+  "@whoApproved": {
+    "description": "WHO approved badge"
+  },
+  "firstAidSteps": "Clinical First Aid Steps",
+  "@firstAidSteps": {
+    "description": "First aid steps header"
+  },
+  "editPassport": "Edit Medical Passport",
+  "@editPassport": {
+    "description": "Edit passport modal title"
+  },
+  "savePassport": "Save Passport",
+  "@savePassport": {
+    "description": "Save passport button"
+  },
+  "choosePreferredLanguage": "Choose your preferred language for text and voice guidance",
+  "biteEmergencyHeadline": "Snakebite? Stay Calm.",
+  "biteEmergencyAdvice": "Keep still and breathe slowly. Medical help and guided assistance are ready.",
+  "biteElapsedClock": "Time since bite",
+  "call112Short": "Call 112",
+  "emergencyDispatch": "National Emergency Dispatch",
+  "@choosePreferredLanguage": {
+    "description": "Helper text in the language selector."
+  },
+  "@biteEmergencyHeadline": {
+    "description": "Patient dashboard emergency reassurance headline."
+  },
+  "@biteEmergencyAdvice": {
+    "description": "Patient dashboard emergency reassurance instructions."
+  },
+  "@biteElapsedClock": {
+    "description": "Elapsed time since the snakebite."
+  },
+  "@call112Short": {
+    "description": "Short label on the emergency call button."
+  },
+  "@emergencyDispatch": {
+    "description": "Emergency service label under the 112 call button."
+  },
+  "voicePlaybackUnavailable": "No matching voice is available for this language. Install one in your device or browser speech settings, then try again.",
+  "@voicePlaybackUnavailable": {
+    "description": "Shown when browser or device speech output cannot start."
+  },
+  "homeTab": "Home",
+  "triageTab": "Triage",
+  "firstAidTab": "First Aid",
+  "hospitalsTab": "Hospitals",
+  "snakesInRegion": "Snakes in your region",
+  "offlineAdvisoryShortlist": "Offline advisory shortlist",
+  "advisoryPhotoIdentification": "Advisory photo identification",
+  "stopVoiceGuidance": "Stop voice",
+  "drowsyUnconsciousTitle": "Feeling drowsy or unconscious?",
+  "autoVoiceGpsDescription": "Reads your location and symptoms aloud",
+  "@homeTab": {
+    "description": "Patient dashboard label: homeTab"
+  },
+  "@triageTab": {
+    "description": "Patient dashboard label: triageTab"
+  },
+  "@firstAidTab": {
+    "description": "Patient dashboard label: firstAidTab"
+  },
+  "@hospitalsTab": {
+    "description": "Patient dashboard label: hospitalsTab"
+  },
+  "@snakesInRegion": {
+    "description": "Patient dashboard label: snakesInRegion"
+  },
+  "@offlineAdvisoryShortlist": {
+    "description": "Patient dashboard label: offlineAdvisoryShortlist"
+  },
+  "@advisoryPhotoIdentification": {
+    "description": "Patient dashboard label: advisoryPhotoIdentification"
+  },
+  "@stopVoiceGuidance": {
+    "description": "Patient dashboard label: stopVoiceGuidance"
+  },
+  "@drowsyUnconsciousTitle": {
+    "description": "Patient dashboard label: drowsyUnconsciousTitle"
+  },
+  "@autoVoiceGpsDescription": {
+    "description": "Patient dashboard label: autoVoiceGpsDescription"
+  }
+}
