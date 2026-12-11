@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 
 import 'package:snakecare_mobile/src/core/config/app_config.dart';
+import 'package:snakecare_mobile/src/features/offline_resilience/data/offline_resilience_store.dart';
 import 'package:snakecare_mobile/src/features/regional_identifier/domain/regional_ranking.dart';
 import 'package:snakecare_mobile/src/features/species_identification/domain/species_prediction.dart';
 import 'package:snakecare_mobile/src/features/species_identification/data/species_model_runtime_contract.dart';
@@ -33,7 +34,12 @@ class SpeciesModelUnavailableException implements Exception {
 }
 
 class LocalSpeciesClassifier {
-  LocalSpeciesClassifier._(this._runtime, this._labels, this._regionPack);
+  LocalSpeciesClassifier._(
+    this._runtime,
+    this._labels,
+    this._bioclipLabels,
+    this._regionPack,
+  );
 
   static const String modelAsset = kIsWeb
       ? 'assets/species/species_model.onnx'
@@ -44,25 +50,29 @@ class LocalSpeciesClassifier {
   static const int imageSize = 224;
   static final Dio _api = Dio(BaseOptions(
     connectTimeout: const Duration(seconds: 5),
-    sendTimeout: const Duration(seconds: 30),
-    receiveTimeout: const Duration(minutes: 3),
+    sendTimeout: const Duration(seconds: 15),
+    receiveTimeout: const Duration(seconds: 25),
   ));
 
   final SpeciesModelRuntime? _runtime;
   final Map<String, dynamic> _labels;
+  final Map<String, dynamic> _bioclipLabels;
   final Map<String, dynamic> _regionPack;
 
   static Future<LocalSpeciesClassifier> load({
     String regionAsset = 'assets/regions/IN-MH-PUNE.json',
   }) async {
     try {
-      final labels = jsonDecode(await rootBundle.loadString(
-          kIsWeb ? bioclipLabelsAsset : labelsAsset)) as Map<String, dynamic>;
+      final labels = jsonDecode(await rootBundle.loadString(labelsAsset))
+          as Map<String, dynamic>;
+      final bioclipLabels =
+          jsonDecode(await rootBundle.loadString(bioclipLabelsAsset))
+              as Map<String, dynamic>;
       final region = jsonDecode(await rootBundle.loadString(regionAsset))
           as Map<String, dynamic>;
       final runtime =
           kIsWeb ? null : await model_runtime.loadSpeciesModel(modelAsset);
-      return LocalSpeciesClassifier._(runtime, labels, region);
+      return LocalSpeciesClassifier._(runtime, labels, bioclipLabels, region);
     } on FlutterError {
       throw const SpeciesModelUnavailableException();
     } on PlatformException {
@@ -83,41 +93,58 @@ class LocalSpeciesClassifier {
           'This image could not be opened. Try another photo.');
     final oriented = img.bakeOrientation(source);
     _checkQuality(oriented);
-    final labels =
+    final bioclipLabelList = (_bioclipLabels['labels'] as List<dynamic>)
+        .cast<Map<String, dynamic>>();
+    final tfliteLabelList =
         (_labels['labels'] as List<dynamic>).cast<Map<String, dynamic>>();
-    final List<double> scores;
+
+    Map<String, dynamic> activeMeta = _labels;
+    List<Map<String, dynamic>> labels = tfliteLabelList;
+    List<double> scores;
+
     if (kIsWeb) {
-      scores = await _predictWithLocalApi(bytes, labels.length);
+      activeMeta = _bioclipLabels;
+      labels = bioclipLabelList;
+      scores = await _predictWithLocalApi(bytes, bioclipLabelList.length);
     } else {
-      final inputImage = _centerCrop(oriented);
-      final input = <List<List<List<double>>>>[
-        List<List<List<double>>>.generate(
-          imageSize,
-          (y) => List<List<double>>.generate(
+      try {
+        scores = await _predictWithLocalApi(bytes, bioclipLabelList.length);
+        activeMeta = _bioclipLabels;
+        labels = bioclipLabelList;
+      } on PhotoQualityException {
+        rethrow;
+      } catch (_) {
+        if (_runtime == null) rethrow;
+        final inputImage = _centerCrop(oriented);
+        final input = <List<List<List<double>>>>[
+          List<List<List<double>>>.generate(
             imageSize,
-            (x) => <double>[
-              inputImage.getPixel(x, y).r.toDouble(),
-              inputImage.getPixel(x, y).g.toDouble(),
-              inputImage.getPixel(x, y).b.toDouble(),
-            ],
+            (y) => List<List<double>>.generate(
+              imageSize,
+              (x) => <double>[
+                inputImage.getPixel(x, y).r.toDouble(),
+                inputImage.getPixel(x, y).g.toDouble(),
+                inputImage.getPixel(x, y).b.toDouble(),
+              ],
+            ),
           ),
-        ),
-      ];
-      final output = <List<double>>[
-        List<double>.filled(labels.length, 0.0),
-      ];
-      await _runtime!.run(input, output);
-      scores = output.single;
+        ];
+        final output = <List<double>>[
+          List<double>.filled(tfliteLabelList.length, 0.0),
+        ];
+        await _runtime.run(input, output);
+        scores = output.single;
+      }
     }
     if (scores.length != labels.length) {
       throw StateError(
           'The model returned ${scores.length} scores for ${labels.length} labels.');
     }
     final areProbabilities =
-        (_labels['scores_are_probabilities'] as bool?) ?? false;
+        (activeMeta['scores_are_probabilities'] as bool?) ?? false;
     final probabilities = areProbabilities
         ? scores
-        : calibratedSoftmax(scores, (_labels['temperature'] as num).toDouble());
+        : calibratedSoftmax(scores, (activeMeta['temperature'] as num).toDouble());
     final modelOrder =
         List<int>.generate(probabilities.length, (index) => index)
           ..sort((a, b) => probabilities[b].compareTo(probabilities[a]));
@@ -125,8 +152,9 @@ class LocalSpeciesClassifier {
     final margin =
         probabilities[modelOrder.first] - probabilities[modelOrder[1]];
     final threshold =
-        ((_labels['abstain_threshold'] as num?) ?? 0.87).toDouble();
-    final minimumMargin = ((_labels['minimum_margin'] as num?) ?? 0).toDouble();
+        ((activeMeta['abstain_threshold'] as num?) ?? 0.87).toDouble();
+    final minimumMargin =
+        ((activeMeta['minimum_margin'] as num?) ?? 0).toDouble();
     final topModelLabel = labels[modelOrder.first];
     final abstained = shouldAbstain(
       modelScore: modelScore,
@@ -194,7 +222,9 @@ class LocalSpeciesClassifier {
     Uint8List photoBytes,
     int labelCount,
   ) async {
-    final endpoint = Uri.parse(AppConfig.apiBaseUrl).replace(
+    final baseUrl =
+        OfflineResilienceStore.apiBaseUrlOverride ?? AppConfig.apiBaseUrl;
+    final endpoint = Uri.parse(baseUrl).replace(
       path: '/api/v1/species/identify',
       query: null,
       fragment: null,
