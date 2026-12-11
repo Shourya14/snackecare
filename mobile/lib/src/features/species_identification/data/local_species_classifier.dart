@@ -69,6 +69,10 @@ class LocalSpeciesClassifier {
       throw const SpeciesModelUnavailableException();
     } on UnsupportedError {
       throw const SpeciesModelUnavailableException();
+    } on ArgumentError {
+      throw const SpeciesModelUnavailableException();
+    } on StateError {
+      throw const SpeciesModelUnavailableException();
     }
   }
 

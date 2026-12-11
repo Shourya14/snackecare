@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:snakecare_mobile/src/core/localization/app_localizations.dart'
+    show appLocaleProvider;
 import 'package:snakecare_mobile/src/core/localization/generated/app_localizations.dart';
 import 'package:snakecare_mobile/src/core/localization/locale_provider.dart';
 
@@ -181,6 +183,9 @@ class _LanguageSelectorSheetContent extends ConsumerWidget {
                         await ref
                             .read(localeProvider.notifier)
                             .setLocale(lang.locale);
+                        await ref
+                            .read(appLocaleProvider.notifier)
+                            .setLanguage(lang.code);
                         if (context.mounted) Navigator.of(context).pop();
                       },
                       borderRadius: BorderRadius.circular(12),

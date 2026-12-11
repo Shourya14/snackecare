@@ -61,16 +61,20 @@ class OfflineResilienceStore {
     }
   }
 
-  static List<Map<String, dynamic>> get hospitals =>
-      (box.get('hospital_snapshot', defaultValue: const <dynamic>[]) as List)
-          .map((item) => Map<String, dynamic>.from(item as Map))
-          .toList(growable: false);
+  static List<Map<String, dynamic>> get hospitals {
+    if (!isReady) return const <Map<String, dynamic>>[];
+    return (box.get('hospital_snapshot', defaultValue: const <dynamic>[])
+            as List)
+        .map((item) => Map<String, dynamic>.from(item as Map))
+        .toList(growable: false);
+  }
 
   /// Cache only hospital directory records returned by the backend. No bundled
   /// or synthetic hospital records are created by the app.
   static Future<void> cacheHospitals(
     List<Map<String, dynamic>> hospitals,
   ) async {
+    if (!isReady) return;
     await box.put('hospital_snapshot', hospitals);
     await box.put(
       'hospital_snapshot_at',
@@ -79,15 +83,20 @@ class OfflineResilienceStore {
   }
 
   static DateTime? get hospitalSnapshotAt {
+    if (!isReady) return null;
     final value = box.get('hospital_snapshot_at');
     if (value is! String) return null;
     return DateTime.tryParse(value);
   }
 
-  static int get pendingCount =>
-      (box.get('sos_outbox', defaultValue: const <dynamic>[]) as List).length;
+  static int get pendingCount {
+    if (!isReady) return 0;
+    return (box.get('sos_outbox', defaultValue: const <dynamic>[]) as List)
+        .length;
+  }
 
   static Future<void> queueSos(Map<String, dynamic> payload) async {
+    if (!isReady) return;
     final current = List<dynamic>.from(
       box.get('sos_outbox', defaultValue: const <dynamic>[]) as List,
     );
@@ -102,13 +111,26 @@ class OfflineResilienceStore {
     await box.put('sos_outbox', current);
   }
 
+  static Map<dynamic, dynamic>? get activeTrip {
+    if (!isReady) return null;
+    final raw = box.get('active_trip');
+    return raw is Map<dynamic, dynamic> ? raw : null;
+  }
+
+  static Future<void> clearTrip() async {
+    if (!isReady) return;
+    await box.delete('active_trip');
+  }
+
   static Future<void> saveTrip({
     required String contact,
     required DateTime expectedReturn,
-  }) =>
-      box.put('active_trip', {
-        'contact': contact,
-        'expected_return': expectedReturn.toIso8601String(),
-        'created_at': DateTime.now().toIso8601String(),
-      });
+  }) async {
+    if (!isReady) return;
+    await box.put('active_trip', {
+      'contact': contact,
+      'expected_return': expectedReturn.toIso8601String(),
+      'created_at': DateTime.now().toIso8601String(),
+    });
+  }
 }

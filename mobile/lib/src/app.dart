@@ -33,16 +33,6 @@ class SnakeCareApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      builder: (context, child) => Stack(
-        children: [
-          child ?? const SizedBox.shrink(),
-          const Positioned(
-            right: 14,
-            bottom: 14,
-            child: SafeArea(child: GlobalLanguageButton()),
-          ),
-        ],
-      ),
       routerConfig: ref.watch(appRouterProvider),
     );
   }

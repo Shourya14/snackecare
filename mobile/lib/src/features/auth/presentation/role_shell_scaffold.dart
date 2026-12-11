@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:snakecare_mobile/src/core/localization/app_localizations.dart';
+import 'package:snakecare_mobile/src/core/localization/language_selector_sheet.dart';
 import 'package:snakecare_mobile/src/core/theme/app_theme.dart';
 import 'package:snakecare_mobile/src/features/ambulance_tracking/patient_booking_screen.dart';
 import 'package:snakecare_mobile/src/features/ambulance_tracking/tracking_screen.dart';
@@ -9,7 +10,6 @@ import 'package:snakecare_mobile/src/features/auth/presentation/auth_controller.
 import 'package:snakecare_mobile/src/features/auth/presentation/user_management_screen.dart';
 import 'package:snakecare_mobile/src/features/doctor_workspace/presentation/doctor_workspace_screen.dart';
 import 'package:snakecare_mobile/src/features/emergency_handoff/presentation/emergency_handoff_screen.dart';
-import 'package:snakecare_mobile/src/features/first_aid/presentation/first_aid_flashcards_screen.dart';
 import 'package:snakecare_mobile/src/features/first_aid/presentation/first_aid_guide_screen.dart';
 import 'package:snakecare_mobile/src/features/hospital_coordination/presentation/hospital_coordination_landing_screen.dart';
 import 'package:snakecare_mobile/src/features/hospital_coordination/presentation/nearby_hospitals_screen.dart';
@@ -20,7 +20,6 @@ import 'package:snakecare_mobile/src/features/medical_reports/presentation/medic
 import 'package:snakecare_mobile/src/features/offline_resilience/presentation/offline_resilience_screen.dart';
 import 'package:snakecare_mobile/src/features/qr_scanner/presentation/medical_passport_qr_scanner_modal.dart';
 import 'package:snakecare_mobile/src/features/regional_identifier/presentation/regional_identifier_screen.dart';
-import 'package:snakecare_mobile/src/features/snakebite_emergency/presentation/guardian_sos_mode_screen.dart';
 import 'package:snakecare_mobile/src/features/snakebite_emergency/presentation/quick_sos_screen.dart';
 import 'package:snakecare_mobile/src/features/snakebite_emergency/presentation/snakebite_emergency_screen.dart';
 import 'package:snakecare_mobile/src/features/snakebite_emergency/presentation/triage_calculator_screen.dart';
@@ -78,9 +77,7 @@ class _RoleShellScaffoldState extends ConsumerState<RoleShellScaffold> {
             label: 'Hospitals',
             icon: Icons.local_hospital_outlined,
             selectedIcon: Icons.local_hospital,
-            builder: (_) => HospitalCoordinationLandingScreen(
-              accessToken: token,
-            ),
+            builder: (_) => HospitalsHubTab(session: widget.session),
           ),
           _ShellDestination(
             label: 'Ambulance',
@@ -342,11 +339,14 @@ class _RoleShellScaffoldState extends ConsumerState<RoleShellScaffold> {
               side: BorderSide.none,
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => const OfflineResilienceScreen(),
+                  builder: (_) => const OfflineResilienceScreen(
+                    showStandaloneTools: false,
+                  ),
                 ),
               ),
             ),
           ),
+        const LanguageSwitcherButton(compact: true),
         IconButton(
           onPressed: ref.read(authControllerProvider.notifier).logout,
           icon: const Icon(Icons.logout),
@@ -491,27 +491,11 @@ class PatientEmergencyHub extends StatelessWidget {
           icon: Icons.healing_outlined,
           iconBg: colors.secondaryContainer,
           iconColor: colors.onSecondaryContainer,
-          title: 'First aid guide & video',
-          subtitle: 'WHO steps & offline bundled video guidance',
+          title: 'First aid guide & 4-4-4 flashcards',
+          subtitle: 'WHO steps, offline video & calming breathing cards',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => FirstAidGuideScreen(
-                accessToken: session.accessToken,
-                session: session,
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        _EmergencyActionTile(
-          icon: Icons.style_outlined,
-          iconBg: colors.secondaryContainer,
-          iconColor: colors.onSecondaryContainer,
-          title: '4-4-4 Calm breathing & flashcards',
-          subtitle: 'Interactive calming timer & step-by-step cards',
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => FirstAidFlashcardsScreen(
                 accessToken: session.accessToken,
                 session: session,
               ),
@@ -559,7 +543,7 @@ class PatientEmergencyHub extends StatelessWidget {
           icon: Icons.map_outlined,
           iconBg: colors.tertiaryContainer,
           iconColor: colors.onTertiaryContainer,
-          title: 'Regional snake identifier',
+          title: 'Regional snake guide',
           subtitle: '37 Indian state/UT packs with reference photos',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
@@ -579,8 +563,8 @@ class PatientEmergencyHub extends StatelessWidget {
           icon: Icons.sos_outlined,
           iconBg: colors.errorContainer,
           iconColor: colors.onErrorContainer,
-          title: 'Quick SOS & Guardian mode',
-          subtitle: 'SMS templates, GPS beacon & voice SOS loop',
+          title: 'Quick SOS alerts',
+          subtitle: 'Saved SMS templates, GPS beacon & 112 brief',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => QuickSosScreen(
@@ -592,27 +576,11 @@ class PatientEmergencyHub extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         _EmergencyActionTile(
-          icon: Icons.local_hospital_outlined,
-          iconBg: colors.secondaryContainer,
-          iconColor: colors.onSecondaryContainer,
-          title: 'Nearby ranked hospitals',
-          subtitle: 'Distance, ASV stock & ICU readiness filters',
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => NearbyHospitalsScreen(
-                accessToken: session.accessToken,
-                session: session,
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        _EmergencyActionTile(
           icon: Icons.medical_information_outlined,
           iconBg: colors.errorContainer,
           iconColor: colors.onErrorContainer,
-          title: 'Snakebite assessment',
-          subtitle: 'Symptoms, bite photo & decision support',
+          title: 'Clinical snakebite assessment',
+          subtitle: 'Sync symptoms, bite photo & vitals with hospital',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) =>
@@ -640,23 +608,12 @@ class PatientEmergencyHub extends StatelessWidget {
           iconBg: colors.secondaryContainer,
           iconColor: colors.onSecondaryContainer,
           title: 'Offline & low-signal kit',
-          subtitle: 'Saved first aid, SOS contacts & retry outbox',
+          subtitle: 'BLE SOS beacon, SMS gateway, cached hospitals & outbox',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => const OfflineResilienceScreen(),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        _EmergencyActionTile(
-          icon: Icons.hearing_outlined,
-          iconBg: colors.errorContainer,
-          iconColor: colors.onErrorContainer,
-          title: 'Unconscious / Guardian SOS loop',
-          subtitle: 'Auto-speaking GPS & emergency script for bystanders',
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => const GuardianSosModeScreen(),
+              builder: (_) => const OfflineResilienceScreen(
+                showStandaloneTools: false,
+              ),
             ),
           ),
         ),
@@ -816,6 +773,101 @@ class RecordsHubTab extends StatelessWidget {
                   ),
                   icon: const Icon(Icons.folder_copy_outlined),
                   label: Text(context.tr('medical_reports')),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class HospitalsHubTab extends StatelessWidget {
+  const HospitalsHubTab({required this.session, super.key});
+
+  final AuthSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+      children: [
+        Text(
+          'Hospital discovery & coordination',
+          style: Theme.of(context)
+              .textTheme
+              .headlineSmall
+              ?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Nearby Ranked Hospitals',
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Find mapped OpenStreetMap facilities by distance with offline cache fallback and provenance notices.',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => NearbyHospitalsScreen(
+                        accessToken: session.accessToken,
+                        session: session,
+                      ),
+                    ),
+                  ),
+                  icon: const Icon(Icons.near_me_outlined),
+                  label: const Text('Find nearby hospitals'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Hospital Directory & Pre-Alerts',
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'View reviewed facilities, ASV readiness, and send consented arrival pre-alerts.',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => HospitalCoordinationLandingScreen(
+                        accessToken: session.accessToken,
+                      ),
+                    ),
+                  ),
+                  icon: const Icon(Icons.local_hospital_outlined),
+                  label: const Text('Open hospital coordination'),
                 ),
               ],
             ),

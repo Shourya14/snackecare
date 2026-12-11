@@ -322,22 +322,29 @@ class _TriageCalculatorScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     'Triage Calculator',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: 'Inter',
-                      fontSize: 17,
+                      fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.primary,
+                      height: 1.15,
                     ),
                   ),
                   Text(
                     '100% offline • on-device risk assessment',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 11,
                       color: AppTheme.outline,
+                      height: 1.15,
                     ),
                   ),
                 ],

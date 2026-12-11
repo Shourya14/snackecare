@@ -25,7 +25,12 @@ import 'package:snakecare_mobile/src/features/snakebite_emergency/presentation/t
 import 'package:snakecare_mobile/src/features/species_identification/presentation/photo_species_identification_screen.dart';
 
 class OfflineResilienceScreen extends ConsumerStatefulWidget {
-  const OfflineResilienceScreen({super.key});
+  const OfflineResilienceScreen({
+    this.showStandaloneTools = true,
+    super.key,
+  });
+
+  final bool showStandaloneTools;
 
   @override
   ConsumerState<OfflineResilienceScreen> createState() =>
@@ -113,8 +118,10 @@ class _OfflineResilienceScreenState
                     _statusBanner(),
                     const SizedBox(height: 14),
                     _callAndSosCard(),
-                    const SizedBox(height: 12),
-                    _offlineToolkitCard(),
+                    if (widget.showStandaloneTools) ...[
+                      const SizedBox(height: 12),
+                      _offlineToolkitCard(),
+                    ],
                     const SizedBox(height: 12),
                     _transportStatusCard(),
                     const SizedBox(height: 16),
@@ -537,14 +544,14 @@ class _OfflineResilienceScreenState
         Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const Text(
               'Save your return time and share your plan with a trusted contact. This build does not automatically notify anyone if you are overdue.'),
-          if (OfflineResilienceStore.box.get('active_trip')
+          if (OfflineResilienceStore.activeTrip
               case final Map<dynamic, dynamic> trip) ...[
             const SizedBox(height: 10),
             Text(
                 'Contact: ${trip['contact']}\nReturn by: ${trip['expected_return']}'),
             TextButton.icon(
               onPressed: () async {
-                await OfflineResilienceStore.box.delete('active_trip');
+                await OfflineResilienceStore.clearTrip();
                 if (mounted) setState(() {});
               },
               icon: const Icon(Icons.check_circle_outline),

@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:snakecare_mobile/src/core/config/app_config.dart';
+import 'package:snakecare_mobile/src/core/localization/language_selector_sheet.dart';
 import 'package:snakecare_mobile/src/core/network/api_client.dart';
 import 'package:snakecare_mobile/src/core/theme/app_theme.dart';
 import 'package:snakecare_mobile/src/features/auth/data/auth_repository.dart';
@@ -322,6 +323,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                         ),
                       ),
+                      const SizedBox(width: 4),
+                      const LanguageSwitcherButton(compact: true),
                     ],
                   ),
                   const SizedBox(height: 16),

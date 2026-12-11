@@ -738,26 +738,28 @@ class _QuickSosScreenState extends ConsumerState<QuickSosScreen>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            children: [
-              IconButton(
-                onPressed: () {
-                  if (Navigator.of(context).canPop()) {
-                    Navigator.of(context).pop();
-                  } else {
-                    _navigateToHome();
-                  }
-                },
-                icon: const Icon(Icons.arrow_back, color: AppTheme.primary, size: 24),
-                splashRadius: 22,
-              ),
-              const SizedBox(width: 4),
-              const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Quick SOS',
+          Expanded(
+            child: Row(
+              children: [
+                IconButton(
+                  onPressed: () {
+                    if (Navigator.of(context).canPop()) {
+                      Navigator.of(context).pop();
+                    } else {
+                      _navigateToHome();
+                    }
+                  },
+                  icon: const Icon(Icons.arrow_back, color: AppTheme.primary, size: 24),
+                  splashRadius: 22,
+                ),
+                const SizedBox(width: 4),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Quick SOS',
                     style: TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 18,
@@ -773,11 +775,13 @@ class _QuickSosScreenState extends ConsumerState<QuickSosScreen>
                       fontSize: 11,
                       color: AppTheme.outline,
                     ),
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
+        ),
 
           // New Template Action Button
           OutlinedButton.icon(
@@ -844,13 +848,16 @@ class _QuickSosScreenState extends ConsumerState<QuickSosScreen>
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Dual-Band Offline Ready',
-                      style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppTheme.onSurface,
+                    const Expanded(
+                      child: Text(
+                        'Dual-Band Offline Ready',
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppTheme.onSurface,
+                        ),
                       ),
                     ),
                     Row(
@@ -943,27 +950,33 @@ class _QuickSosScreenState extends ConsumerState<QuickSosScreen>
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: 0.25),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: const Row(
-                            children: [
-                              Icon(Icons.warning, color: Color(0xFFFFDAD6), size: 14),
-                              SizedBox(width: 5),
-                              Text(
-                                'EMERGENCY PRIORITY',
-                                style: TextStyle(
-                                  fontFamily: 'Inter',
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.white,
-                                  letterSpacing: 0.5,
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withValues(alpha: 0.25),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.warning, color: Color(0xFFFFDAD6), size: 14),
+                                SizedBox(width: 5),
+                                Flexible(
+                                  child: Text(
+                                    'EMERGENCY PRIORITY',
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontFamily: 'Inter',
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: Colors.white,
+                                      letterSpacing: 0.5,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                         Row(
@@ -1093,14 +1106,17 @@ class _QuickSosScreenState extends ConsumerState<QuickSosScreen>
                           color: Colors.white70,
                         ),
                         const SizedBox(width: 4),
-                        Text(
-                          _isCountdownActive
-                              ? 'Tap button again to ABORT transmission'
-                              : 'Tap and hold for 1s to abort if triggered accidentally',
-                          style: const TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 11,
-                            color: Colors.white70,
+                        Flexible(
+                          child: Text(
+                            _isCountdownActive
+                                ? 'Tap button again to ABORT transmission'
+                                : 'Tap and hold for 1s to abort if triggered accidentally',
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 11,
+                              color: Colors.white70,
+                            ),
                           ),
                         ),
                       ],
