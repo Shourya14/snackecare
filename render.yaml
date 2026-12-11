@@ -35,6 +35,8 @@ services:
         value: "false"
       - key: SNAKECARE_CORS_ORIGINS
         value: '["http://127.0.0.1:8768","http://localhost:8768","https://snakecare-authority.onrender.com"]'
+      - key: SNAKECARE_BOOTSTRAP_GOVERNMENT_ADMIN_EMAILS
+        value: '["shouryavichare@gmail.com"]'
       - key: SNAKECARE_REPORT_STORAGE_PATH
         value: /tmp/snakecare/reports
       - key: SNAKECARE_SNAKEBITE_PHOTO_STORAGE_PATH
